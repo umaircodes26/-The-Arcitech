@@ -81,6 +81,15 @@ body:has(.site-lightbox[open]) {
 }
 
 .site-back-visible { opacity: 1 !important; visibility: visible !important; }
+
+#reactheme-header .header-inner.menu-sticky.sticky {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 9;
+  background-color: #141414;
+  box-shadow: 0 7px 18px rgba(24, 16, 16, 0.05);
+  transition: 0.5s;
+}
 .rts-cursor { pointer-events: none; }
 a[aria-disabled="true"] { cursor: default; }
 
@@ -192,6 +201,10 @@ body:is([data-page="home"], [data-page="about-us"], [data-page="services"]) #col
 .rtelements-unique-slider .logo-showcase {
   min-height: 150px;
   align-items: center;
+}
+
+body[data-page="home"] .rtelements-unique-slider .logo-showcase {
+  align-items: normal;
 }
 
 @media (min-width: 1025px) {

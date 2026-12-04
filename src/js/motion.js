@@ -45,6 +45,11 @@ export function sliders() {
     if (!wrapper || wrapper.children.length < 2 || !element.getClientRects().length) return;
     const size = wrapper.children.length;
     const logos = wrapper.classList.contains('logo-showcase');
+    const homeBrands = logos && document.body.dataset.page === 'home';
+    if (homeBrands) {
+      // Swiper's centered loop needs more than six slides at the widest breakpoints.
+      for (const logo of [...wrapper.children]) wrapper.append(logo.cloneNode(true));
+    }
     const host = element.parentElement;
     const nextSelector = '.swiper-button-next, .layout-swiper-button-next';
     const previousSelector = '.swiper-button-prev, .layout-swiper-button-prev';
@@ -52,19 +57,26 @@ export function sliders() {
     const prev = one(previousSelector, element) || one(previousSelector, host);
     const view = columns => Math.min(columns, Math.max(1, size - 1));
     new Swiper(element, {
-      speed: 500,
+      speed: homeBrands ? 1000 : 500,
       watchOverflow: true,
       loop: true,
       observer: true,
       observeParents: true,
       ...(next && prev ? { navigation: { nextEl: next, prevEl: prev, addIcons: false } } : {}),
       autoplay: reduced.matches ? false : {
-        delay: logos ? 2400 : 5000,
+        delay: homeBrands ? 1000 : logos ? 2400 : 5000,
         pauseOnMouseEnter: true,
         disableOnInteraction: false,
       },
-      slidesPerView: logos ? view(2) : 1,
-      breakpoints: logos ? {
+      slidesPerView: logos && !homeBrands ? view(2) : 1,
+      centeredSlides: homeBrands,
+      spaceBetween: homeBrands ? 30 : 0,
+      breakpoints: homeBrands ? {
+        575: { slidesPerView: 2 },
+        767: { slidesPerView: 3 },
+        991: { slidesPerView: 6 },
+        1399: { slidesPerView: 5 },
+      } : logos ? {
         768: { slidesPerView: view(4) },
         1025: { slidesPerView: view(5) },
       } : {},

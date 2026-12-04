@@ -79,10 +79,11 @@ export function headerControls() {
   }
   const scroll = () => {
     bar?.classList.add('stuck');
-    bar?.classList.toggle('sticky', scrollY > 120);
+    bar?.classList.toggle('sticky', scrollY >= bar.getBoundingClientRect().height);
     top?.classList.toggle('site-back-visible', scrollY > 380);
   };
   window.addEventListener('scroll', scroll, { passive: true });
+  window.addEventListener('resize', scroll);
   scroll();
   all('a[aria-disabled="true"]').forEach(link => link.addEventListener('click', event => event.preventDefault()));
 }
