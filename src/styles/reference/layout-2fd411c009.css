@@ -1,0 +1,10 @@
+.lds-ellipsis div { background: rgb(254, 254, 255); }
+.react-heading .title-inner .sub-text, .menu-area .navbar ul li:hover a { color: rgb(20, 20, 20); }
+.react-button a { background-color: rgb(255, 255, 255); }
+.react-button a:hover { background: rgb(20, 20, 20); }
+.react-button a { color: rgb(20, 20, 20); }
+.react-button a:hover { color: rgb(255, 255, 255); }
+.react-button.secondary_btn a { background-color: rgb(255, 168, 75); }
+.react-button.secondary_btn a::after { background: rgb(8, 61, 89); }
+.react-button.secondary_btn a { color: rgb(255, 255, 255); }
+.react-button.secondary_btn a::after { color: rgb(255, 255, 255); }

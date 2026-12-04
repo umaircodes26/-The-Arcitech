@@ -1,0 +1,69 @@
+.layout-widget-social-icons.layout-grid-0 .layout-widget-container, .layout-widget-social-icons.layout-grid-0:not(:has(.layout-widget-container)), .layout-widget-social-icons.layout-grid-mobile-0 .layout-widget-container, .layout-widget-social-icons.layout-grid-mobile-0:not(:has(.layout-widget-container)), .layout-widget-social-icons.layout-grid-tablet-0 .layout-widget-container, .layout-widget-social-icons.layout-grid-tablet-0:not(:has(.layout-widget-container)) { font-size: 0px; line-height: 1; }
+.layout-widget-social-icons:not(.layout-grid-0):not(.layout-grid-tablet-0):not(.layout-grid-mobile-0) .layout-grid { display: inline-grid; }
+.layout-widget-social-icons .layout-grid { column-gap: var(--grid-column-gap,5px); row-gap: var(--grid-row-gap,5px); grid-template-columns: var(--grid-template-columns); justify-content: var(--justify-content,center); justify-items: var(--justify-content,center); }
+.layout-icon.layout-social-icon { font-size: var(--icon-size,25px); height: calc(var(--icon-size, 25px) + 2 * var(--icon-padding, .5em)); line-height: var(--icon-size,25px); width: calc(var(--icon-size, 25px) + 2 * var(--icon-padding, .5em)); }
+.layout-social-icon { --e-social-icon-icon-color: #fff; align-items: center; background-color: rgb(105, 114, 125); cursor: pointer; display: inline-flex; justify-content: center; text-align: center; }
+.layout-social-icon i { color: var(--e-social-icon-icon-color); }
+.layout-social-icon svg { fill: var(--e-social-icon-icon-color); }
+.layout-social-icon:last-child { margin: 0px; }
+.layout-social-icon:hover { color: rgb(255, 255, 255); opacity: 0.9; }
+.layout-social-icon-android { background-color: rgb(164, 198, 57); }
+.layout-social-icon-apple { background-color: rgb(153, 153, 153); }
+.layout-social-icon-behance { background-color: rgb(23, 105, 255); }
+.layout-social-icon-bitbucket { background-color: rgb(32, 80, 129); }
+.layout-social-icon-codepen { background-color: rgb(0, 0, 0); }
+.layout-social-icon-delicious { background-color: rgb(51, 153, 255); }
+.layout-social-icon-deviantart { background-color: rgb(5, 204, 71); }
+.layout-social-icon-digg { background-color: rgb(0, 91, 226); }
+.layout-social-icon-dribbble { background-color: rgb(234, 76, 137); }
+.layout-social-icon-layout { background-color: rgb(211, 12, 92); }
+.layout-social-icon-envelope { background-color: rgb(234, 67, 53); }
+.layout-social-icon-facebook, .layout-social-icon-facebook-f { background-color: rgb(59, 89, 152); }
+.layout-social-icon-flickr { background-color: rgb(0, 99, 220); }
+.layout-social-icon-foursquare { background-color: rgb(45, 91, 227); }
+.layout-social-icon-free-code-camp, .layout-social-icon-freecodecamp { background-color: rgb(0, 100, 0); }
+.layout-social-icon-github { background-color: rgb(51, 51, 51); }
+.layout-social-icon-gitlab { background-color: rgb(226, 67, 41); }
+.layout-social-icon-globe { background-color: rgb(105, 114, 125); }
+.layout-social-icon-google-plus, .layout-social-icon-google-plus-g { background-color: rgb(221, 75, 57); }
+.layout-social-icon-houzz { background-color: rgb(122, 193, 66); }
+.layout-social-icon-instagram { background-color: rgb(38, 38, 38); }
+.layout-social-icon-jsfiddle { background-color: rgb(72, 122, 162); }
+.layout-social-icon-link { background-color: rgb(129, 138, 145); }
+.layout-social-icon-linkedin, .layout-social-icon-linkedin-in { background-color: rgb(0, 119, 181); }
+.layout-social-icon-medium { background-color: rgb(0, 171, 107); }
+.layout-social-icon-meetup { background-color: rgb(236, 28, 64); }
+.layout-social-icon-mixcloud { background-color: rgb(39, 58, 75); }
+.layout-social-icon-odnoklassniki { background-color: rgb(244, 115, 28); }
+.layout-social-icon-pinterest { background-color: rgb(189, 8, 28); }
+.layout-social-icon-product-hunt { background-color: rgb(218, 85, 47); }
+.layout-social-icon-reddit { background-color: rgb(255, 69, 0); }
+.layout-social-icon-rss { background-color: rgb(242, 101, 34); }
+.layout-social-icon-shopping-cart { background-color: rgb(76, 175, 80); }
+.layout-social-icon-skype { background-color: rgb(0, 175, 240); }
+.layout-social-icon-slideshare { background-color: rgb(0, 119, 181); }
+.layout-social-icon-snapchat { background-color: rgb(255, 252, 0); }
+.layout-social-icon-soundcloud { background-color: rgb(255, 136, 0); }
+.layout-social-icon-spotify { background-color: rgb(46, 189, 89); }
+.layout-social-icon-stack-overflow { background-color: rgb(254, 122, 21); }
+.layout-social-icon-steam { background-color: rgb(0, 173, 238); }
+.layout-social-icon-stumbleupon { background-color: rgb(235, 73, 36); }
+.layout-social-icon-telegram { background-color: rgb(44, 165, 224); }
+.layout-social-icon-threads { background-color: rgb(0, 0, 0); }
+.layout-social-icon-thumb-tack { background-color: rgb(26, 161, 216); }
+.layout-social-icon-tripadvisor { background-color: rgb(88, 148, 66); }
+.layout-social-icon-tumblr { background-color: rgb(53, 70, 92); }
+.layout-social-icon-twitch { background-color: rgb(100, 65, 165); }
+.layout-social-icon-twitter { background-color: rgb(29, 161, 242); }
+.layout-social-icon-viber { background-color: rgb(102, 92, 172); }
+.layout-social-icon-vimeo { background-color: rgb(26, 183, 234); }
+.layout-social-icon-vk { background-color: rgb(69, 102, 142); }
+.layout-social-icon-weibo { background-color: rgb(221, 36, 48); }
+.layout-social-icon-weixin { background-color: rgb(49, 169, 24); }
+.layout-social-icon-whatsapp { background-color: rgb(37, 211, 102); }
+.layout-social-icon-wordpress { background-color: rgb(33, 117, 155); }
+.layout-social-icon-x-twitter { background-color: rgb(0, 0, 0); }
+.layout-social-icon-xing { background-color: rgb(2, 100, 102); }
+.layout-social-icon-yelp { background-color: rgb(175, 6, 6); }
+.layout-social-icon-youtube { background-color: rgb(205, 32, 31); }
+.layout-social-icon-500px { background-color: rgb(0, 153, 229); }

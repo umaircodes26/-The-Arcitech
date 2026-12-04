@@ -1,0 +1,262 @@
+import assert from 'node:assert/strict';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { chromium, devices } from 'playwright';
+import { PNG } from 'pngjs';
+import pixelmatch from 'pixelmatch';
+import { routes } from './routes.mjs';
+
+const root = process.env.ARCITECH_LOCAL_URL || 'http://127.0.0.1:4173';
+const reference = process.env.ARCITECH_AUDIT_DIR;
+const refreshedReference = process.env.ARCITECH_REFRESHED_AUDIT_DIR;
+const artifacts = process.env.ARCITECH_ARTIFACTS || 'artifacts';
+const filter = process.env.ARCITECH_TEST_PAGE;
+const profiles = [
+  { name: 'desktop', width: 1440, height: 1000 },
+  { name: 'tablet', width: 768, height: 1024 },
+  { name: 'mobile', width: 390, height: 844 },
+];
+const testedRoutes = new Set(routes.map(route => route.path).concat('/search/'));
+const label = (route, profile) => route.name === 'home'
+  ? profile.name : profile.name === 'desktop' ? route.name : `${route.name}-${profile.name}`;
+const shortNames = {
+  'services--branding-design': 'branding-design',
+  'services--seo-smm': 'seo-smm',
+  'services--apps-development': 'apps-development',
+  'services--web-design-and-development': 'web-design-and-development',
+};
+
+await mkdir(artifacts, { recursive: true });
+const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' });
+const verification = [];
+const failures = [];
+const queue = profiles.flatMap(profile => routes.map(route => ({ route, profile })))
+  .filter(({ route, profile }) => !filter || label(route, profile) === filter);
+
+function compare(original, current, viewport) {
+  const a = PNG.sync.read(original);
+  const b = PNG.sync.read(current);
+  const width = Math.min(a.width, b.width);
+  const height = Math.min(a.height, b.height);
+  const sample = (y, rows) => {
+    const aChunk = new PNG({ width, height: rows });
+    const bChunk = new PNG({ width, height: rows });
+    PNG.bitblt(a, aChunk, 0, y, width, rows, 0, 0);
+    PNG.bitblt(b, bChunk, 0, y, width, rows, 0, 0);
+    return Number((100 * pixelmatch(aChunk.data, bChunk.data, null, width, rows, { threshold: 0.12 })
+      / (width * rows)).toFixed(2));
+  };
+  const bands = [];
+  for (let y = 0; y < height; y += viewport.height) {
+    bands.push({ offset: y, differentPixelsPercent: sample(y, Math.min(viewport.height, height - y)) });
+  }
+  return { referenceSize: [a.width, a.height], localSize: [b.width, b.height], bands };
+}
+
+function pageOptions(profile) {
+  return {
+    ...(profile.name === 'mobile' ? devices['Pixel 7'] : {}),
+    viewport: { width: profile.width, height: profile.height },
+    deviceScaleFactor: 1,
+    hasTouch: profile.name !== 'desktop',
+    isMobile: profile.name === 'mobile',
+  };
+}
+
+async function settle(page) {
+  await page.evaluate(async () => { await document.fonts.ready; });
+  await page.locator('#loading-screen').waitFor({ state: 'detached', timeout: 8000 });
+  const h1 = page.locator('h1').first();
+  await h1.waitFor({ state: 'visible', timeout: 8000 });
+  await page.waitForTimeout(650);
+}
+
+async function capture(route, profile) {
+  const name = label(route, profile);
+  const page = await browser.newPage(pageOptions(profile));
+  const pageErrors = [];
+  const broken = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+  page.on('response', response => {
+    if (response.url().startsWith(root) && response.status() >= 400) broken.push(response.url());
+  });
+  try {
+    const response = await page.goto(root + route.path, { waitUntil: 'domcontentloaded' });
+    assert.equal(response.status(), 200, route.path);
+    await settle(page);
+    if (route.name === 'home' && reference) {
+      await page.waitForFunction(() => !document.querySelector('.rts_hero__title [style*="inline-block"]'), null, {
+        timeout: 6500,
+      });
+    }
+    const initial = route.name === 'home' && reference
+      ? await page.screenshot({ animations: 'allow' })
+      : null;
+    for (let step = 1; step <= 35; step++) {
+      const done = await page.evaluate(step => {
+        scrollTo({ top: step * innerHeight * 0.78, behavior: 'instant' });
+        return scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+      }, step);
+      await page.waitForTimeout(55);
+      if (done) break;
+    }
+    await page.evaluate(async () => {
+      const media = [...document.images].filter(image => image.getBoundingClientRect().width && image.currentSrc);
+      await Promise.race([
+        Promise.allSettled(media.map(image => image.decode())),
+        new Promise(resolve => setTimeout(resolve, 2500)),
+      ]);
+    });
+    await page.waitForTimeout(850);
+    const measurements = await page.evaluate(() => ({
+      width: document.documentElement.scrollWidth,
+      height: document.documentElement.scrollHeight,
+      headings: [...document.querySelectorAll('h1')].map(item => item.textContent.trim()),
+      sections: [...document.querySelectorAll('#content .layout > .e-con, .reactheme-breadcrumbs, #colophon')]
+        .filter(item => item.getBoundingClientRect().width)
+        .map(item => ({ id: item.dataset.id || item.id || item.className, height: Math.round(item.getBoundingClientRect().height) })),
+      failedImages: [...document.images].filter(image => image.complete && !image.naturalWidth
+        && image.getBoundingClientRect().width && image.currentSrc).map(image => image.currentSrc),
+      routes: [...new Set([...document.links].filter(link => link.origin === location.origin
+        && link.pathname.endsWith('/')).map(link => link.pathname))],
+    }));
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForTimeout(500);
+    const clip = await page.context().newCDPSession(page);
+    const { data } = await clip.send('Page.captureScreenshot', {
+      format: 'png',
+      captureBeyondViewport: true,
+      fromSurface: true,
+      clip: { x: 0, y: 0, width: profile.width, height: measurements.height, scale: 1 },
+    });
+    const png = Buffer.from(data, 'base64');
+    await writeFile(join(artifacts, name + '.png'), png);
+    const entry = { name, url: route.path, viewport: profile, measurements, pageErrors, broken };
+    if (reference) {
+      const referenceName = label({ ...route, name: shortNames[route.name] || route.name }, profile);
+      const filename = referenceName + '-reference.png';
+      const refreshed = refreshedReference ? await readFile(join(refreshedReference, filename)).catch(() => null) : null;
+      const image = refreshed || await readFile(join(reference, filename)).catch(() => null);
+      if (image) entry.comparison = compare(image, png, profile);
+      if (initial) {
+        const originalViewport = await readFile(join(reference, referenceName + '-viewport.png')).catch(() => null);
+        if (originalViewport) entry.initialViewport = compare(originalViewport, initial, profile);
+      }
+    }
+    verification.push(entry);
+    assert.equal(measurements.width, profile.width, name + ' overflows');
+    assert.ok(measurements.headings.length, name + ' has no primary heading');
+    assert.deepEqual(pageErrors, [], name + ' has runtime errors');
+    assert.deepEqual(broken, [], name + ' has failed local responses');
+    assert.deepEqual(measurements.failedImages, [], name + ' has missing visible images');
+    assert.ok(measurements.routes.every(link => testedRoutes.has(link)), name + ' has an unmapped internal route');
+    console.log(name, measurements.height, entry.comparison?.referenceSize[1] ?? '', entry.comparison?.bands[0].differentPixelsPercent ?? '');
+  } catch (error) {
+    failures.push({ name, error: error.message });
+    console.error(name, error.message);
+  } finally {
+    await page.close();
+  }
+}
+
+async function interactions() {
+  const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const phone = await browser.newPage(pageOptions(profiles[2]));
+  try {
+    await desktop.goto(root);
+    await settle(desktop);
+    const search = desktop.locator('header .sticky_search');
+    await search.click();
+    await desktop.locator('.search-input').fill('branding');
+    await desktop.locator('.search-input').press('Enter');
+    await desktop.waitForURL('**/search/?s=branding');
+    await desktop.locator('#site-search-results a[href="/services/branding-design/"]').waitFor();
+
+    await desktop.goto(root + '/portfolio/');
+    await settle(desktop);
+    const question = desktop.locator('.accordion-button').first();
+    await question.click();
+    assert.equal(await question.getAttribute('aria-expanded'), 'true');
+    await question.click();
+    assert.equal(await question.getAttribute('aria-expanded'), 'false');
+
+    const tile = desktop.locator('.pa-gallery-img').first();
+    await tile.scrollIntoViewIfNeeded();
+    await tile.hover();
+    await tile.locator('.pa-gallery-magnific-image').click();
+    await desktop.locator('.site-lightbox[open] img').waitFor();
+    await desktop.keyboard.press('ArrowRight');
+    assert.equal(await desktop.locator('.site-lightbox-count').textContent(), '2 / 10');
+    await desktop.keyboard.press('Escape');
+    await desktop.locator('.site-lightbox[open]').waitFor({ state: 'detached' });
+
+    await desktop.goto(root);
+    await settle(desktop);
+    const mode = desktop.locator('#headerSwitchCheckbox');
+    await mode.evaluate(element => { element.click(); });
+    assert.equal(await desktop.locator('html').getAttribute('data-theme'), 'dark');
+    await desktop.reload();
+    await settle(desktop);
+    assert.equal(await desktop.locator('html').getAttribute('data-theme'), 'dark');
+    await mode.evaluate(element => { element.click(); });
+    const carousel = desktop.locator('.mySwiper-testimonials-mighty');
+    await carousel.scrollIntoViewIfNeeded();
+    await desktop.waitForFunction(() => document.querySelector('.mySwiper-testimonials-mighty')?.swiper?.initialized);
+    const index = await carousel.evaluate(element => element.swiper.realIndex);
+    await carousel.locator('.swiper-button-next').click();
+    await desktop.waitForFunction(index => document.querySelector('.mySwiper-testimonials-mighty').swiper.realIndex !== index, index);
+    const video = desktop.locator('video').first();
+    await video.scrollIntoViewIfNeeded();
+    await desktop.waitForFunction(() => document.querySelector('video').currentTime > 0 && !document.querySelector('video').paused);
+
+    await phone.goto(root);
+    await settle(phone);
+    await phone.getByRole('button', { name: 'Open menu' }).tap();
+    await phone.locator('#site-mobile-menu[open]').waitFor();
+    const mobileLinks = phone.locator('#site-mobile-menu nav a');
+    assert.equal(await mobileLinks.count(), 4);
+    await phone.locator('#site-mobile-menu').getByRole('link', { name: 'Services', exact: true }).tap();
+    await phone.waitForURL('**/services/');
+    await phone.goto(root + '/portfolio/');
+    await settle(phone);
+    const mobileTile = phone.locator('.pa-gallery-img').first();
+    await mobileTile.scrollIntoViewIfNeeded();
+    const mobilePreview = mobileTile.locator('.pa-gallery-magnific-image');
+    await mobileTile.locator('.pa-gallery-whole-link').tap({ position: { x: 10, y: 150 } });
+    await mobilePreview.tap();
+    await phone.locator('.site-lightbox[open] img').waitFor();
+    await phone.getByRole('button', { name: 'Close preview' }).tap();
+
+    await desktop.goto(root + '/contact/');
+    await settle(desktop);
+    const form = desktop.locator('form[data-site-form="contact"]');
+    await form.locator('input[type="email"]').fill('local-test@example.com');
+    await form.locator('button[type="submit"]').click();
+    await form.getByRole('status').filter({ hasText: 'Online submission is unavailable' }).waitFor();
+    console.log('Interactions passed: search, FAQ, lightbox, theme persistence, testimonial slider, video, mobile navigation, and form status.');
+  } finally {
+    await Promise.all([desktop.close(), phone.close()]);
+  }
+}
+
+try {
+  const captureJobs = Array.from({ length: process.env.ARCITECH_INTERACTIONS_ONLY ? 0 : 3 }, async () => {
+    while (queue.length) {
+      const { route, profile } = queue.shift();
+      await capture(route, profile);
+    }
+  });
+  await Promise.all(captureJobs);
+  try {
+    await interactions();
+  } catch (error) {
+    failures.push({ name: 'interactions', error: error.message });
+    console.error(error);
+  }
+} finally {
+  const report = process.env.ARCITECH_INTERACTIONS_ONLY ? 'interaction-verification.json'
+    : filter ? 'targeted-verification.json' : 'verification.json';
+  await writeFile(join(artifacts, report), JSON.stringify({ verification, failures }, null, 2));
+  await browser.close();
+}
+if (failures.length) process.exitCode = 1;

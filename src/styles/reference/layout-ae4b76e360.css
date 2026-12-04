@@ -1,0 +1,4 @@
+.layout-widget-image { text-align: center; }
+.layout-widget-image a { display: inline-block; }
+.layout-widget-image a img[src$=".svg"] { width: 48px; }
+.layout-widget-image img { display: inline-block; vertical-align: middle; }

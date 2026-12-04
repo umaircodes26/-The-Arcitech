@@ -1,0 +1,90 @@
+.layout-widget.layout-icon-list--layout-inline .layout-widget-container, .layout-widget:not(:has(.layout-widget-container)) .layout-widget-container { overflow: hidden; }
+.layout-widget .layout-icon-list-items.layout-inline-items { display: flex; flex-wrap: wrap; margin-left: -8px; margin-right: -8px; }
+.layout-widget .layout-icon-list-items.layout-inline-items .layout-inline-item { word-break: break-word; }
+.layout-widget .layout-icon-list-items.layout-inline-items .layout-icon-list-item { margin-left: 8px; margin-right: 8px; }
+.layout-widget .layout-icon-list-items.layout-inline-items .layout-icon-list-item::after { border-width: 0px 0px 0px 1px; border-bottom-color: currentcolor; border-right-color: currentcolor; border-top-color: currentcolor; border-style: solid; height: 100%; left: auto; position: relative; right: -8px; width: auto; }
+.layout-widget .layout-icon-list-items { list-style-type: none; margin: 0px; padding: 0px; }
+.layout-widget .layout-icon-list-item { margin: 0px; padding: 0px; position: relative; }
+.layout-widget .layout-icon-list-item::after { bottom: 0px; position: absolute; width: 100%; }
+.layout-widget .layout-icon-list-item, .layout-widget .layout-icon-list-item a { align-items: var(--icon-vertical-align,center); display: flex; font-size: inherit; }
+.layout-widget .layout-icon-list-icon + .layout-icon-list-text { align-self: center; padding-inline-start: 5px; }
+.layout-widget .layout-icon-list-icon { display: flex; position: relative; top: var(--icon-vertical-offset,initial); }
+.layout-widget .layout-icon-list-icon svg { height: var(--e-icon-list-icon-size,1em); width: var(--e-icon-list-icon-size,1em); }
+.layout-widget .layout-icon-list-icon i { font-size: var(--e-icon-list-icon-size); width: 1.25em; }
+.layout-widget.layout-widget-icon-list .layout-icon-list-icon { text-align: var(--e-icon-list-icon-align); }
+.layout-widget.layout-widget-icon-list .layout-icon-list-icon svg { margin: var(--e-icon-list-icon-margin,0 calc(var(--e-icon-list-icon-size, 1em) * .25) 0 0); }
+.layout-widget.layout-list-item-link-full_width a { width: 100%; }
+.layout-widget.layout-align-center .layout-icon-list-item, .layout-widget.layout-align-center .layout-icon-list-item a { justify-content: center; }
+.layout-widget.layout-align-center .layout-icon-list-item::after { margin: auto; }
+.layout-widget.layout-align-center .layout-inline-items { justify-content: center; }
+.layout-widget.layout-align-left .layout-icon-list-item, .layout-widget.layout-align-left .layout-icon-list-item a { justify-content: flex-start; text-align: left; }
+.layout-widget.layout-align-left .layout-inline-items { justify-content: flex-start; }
+.layout-widget.layout-align-right .layout-icon-list-item, .layout-widget.layout-align-right .layout-icon-list-item a { justify-content: flex-end; text-align: right; }
+.layout-widget.layout-align-right .layout-icon-list-items { justify-content: flex-end; }
+.layout-widget:not(.layout-align-right) .layout-icon-list-item::after { left: 0px; }
+.layout-widget:not(.layout-align-left) .layout-icon-list-item::after { right: 0px; }
+@media (min-width:-1) {
+  .layout-widget.layout-widescreen-align-center .layout-icon-list-item, .layout-widget.layout-widescreen-align-center .layout-icon-list-item a { justify-content: center; }
+  .layout-widget.layout-widescreen-align-center .layout-icon-list-item::after { margin: auto; }
+  .layout-widget.layout-widescreen-align-center .layout-inline-items { justify-content: center; }
+  .layout-widget.layout-widescreen-align-left .layout-icon-list-item, .layout-widget.layout-widescreen-align-left .layout-icon-list-item a { justify-content: flex-start; text-align: left; }
+  .layout-widget.layout-widescreen-align-left .layout-inline-items { justify-content: flex-start; }
+  .layout-widget.layout-widescreen-align-right .layout-icon-list-item, .layout-widget.layout-widescreen-align-right .layout-icon-list-item a { justify-content: flex-end; text-align: right; }
+  .layout-widget.layout-widescreen-align-right .layout-icon-list-items { justify-content: flex-end; }
+  .layout-widget:not(.layout-widescreen-align-right) .layout-icon-list-item::after { left: 0px; }
+  .layout-widget:not(.layout-widescreen-align-left) .layout-icon-list-item::after { right: 0px; }
+}
+@media (max-width:-1) {
+  .layout-widget.layout-laptop-align-center .layout-icon-list-item, .layout-widget.layout-laptop-align-center .layout-icon-list-item a { justify-content: center; }
+  .layout-widget.layout-laptop-align-center .layout-icon-list-item::after { margin: auto; }
+  .layout-widget.layout-laptop-align-center .layout-inline-items { justify-content: center; }
+  .layout-widget.layout-laptop-align-left .layout-icon-list-item, .layout-widget.layout-laptop-align-left .layout-icon-list-item a { justify-content: flex-start; text-align: left; }
+  .layout-widget.layout-laptop-align-left .layout-inline-items { justify-content: flex-start; }
+  .layout-widget.layout-laptop-align-right .layout-icon-list-item, .layout-widget.layout-laptop-align-right .layout-icon-list-item a { justify-content: flex-end; text-align: right; }
+  .layout-widget.layout-laptop-align-right .layout-icon-list-items { justify-content: flex-end; }
+  .layout-widget:not(.layout-laptop-align-right) .layout-icon-list-item::after { left: 0px; }
+  .layout-widget:not(.layout-laptop-align-left) .layout-icon-list-item::after { right: 0px; }
+  .layout-widget.layout-tablet_extra-align-center .layout-icon-list-item, .layout-widget.layout-tablet_extra-align-center .layout-icon-list-item a { justify-content: center; }
+  .layout-widget.layout-tablet_extra-align-center .layout-icon-list-item::after { margin: auto; }
+  .layout-widget.layout-tablet_extra-align-center .layout-inline-items { justify-content: center; }
+  .layout-widget.layout-tablet_extra-align-left .layout-icon-list-item, .layout-widget.layout-tablet_extra-align-left .layout-icon-list-item a { justify-content: flex-start; text-align: left; }
+  .layout-widget.layout-tablet_extra-align-left .layout-inline-items { justify-content: flex-start; }
+  .layout-widget.layout-tablet_extra-align-right .layout-icon-list-item, .layout-widget.layout-tablet_extra-align-right .layout-icon-list-item a { justify-content: flex-end; text-align: right; }
+  .layout-widget.layout-tablet_extra-align-right .layout-icon-list-items { justify-content: flex-end; }
+  .layout-widget:not(.layout-tablet_extra-align-right) .layout-icon-list-item::after { left: 0px; }
+  .layout-widget:not(.layout-tablet_extra-align-left) .layout-icon-list-item::after { right: 0px; }
+}
+@media (max-width: 1024px) {
+  .layout-widget.layout-tablet-align-center .layout-icon-list-item, .layout-widget.layout-tablet-align-center .layout-icon-list-item a { justify-content: center; }
+  .layout-widget.layout-tablet-align-center .layout-icon-list-item::after { margin: auto; }
+  .layout-widget.layout-tablet-align-center .layout-inline-items { justify-content: center; }
+  .layout-widget.layout-tablet-align-left .layout-icon-list-item, .layout-widget.layout-tablet-align-left .layout-icon-list-item a { justify-content: flex-start; text-align: left; }
+  .layout-widget.layout-tablet-align-left .layout-inline-items { justify-content: flex-start; }
+  .layout-widget.layout-tablet-align-right .layout-icon-list-item, .layout-widget.layout-tablet-align-right .layout-icon-list-item a { justify-content: flex-end; text-align: right; }
+  .layout-widget.layout-tablet-align-right .layout-icon-list-items { justify-content: flex-end; }
+  .layout-widget:not(.layout-tablet-align-right) .layout-icon-list-item::after { left: 0px; }
+  .layout-widget:not(.layout-tablet-align-left) .layout-icon-list-item::after { right: 0px; }
+}
+@media (max-width:-1) {
+  .layout-widget.layout-mobile_extra-align-center .layout-icon-list-item, .layout-widget.layout-mobile_extra-align-center .layout-icon-list-item a { justify-content: center; }
+  .layout-widget.layout-mobile_extra-align-center .layout-icon-list-item::after { margin: auto; }
+  .layout-widget.layout-mobile_extra-align-center .layout-inline-items { justify-content: center; }
+  .layout-widget.layout-mobile_extra-align-left .layout-icon-list-item, .layout-widget.layout-mobile_extra-align-left .layout-icon-list-item a { justify-content: flex-start; text-align: left; }
+  .layout-widget.layout-mobile_extra-align-left .layout-inline-items { justify-content: flex-start; }
+  .layout-widget.layout-mobile_extra-align-right .layout-icon-list-item, .layout-widget.layout-mobile_extra-align-right .layout-icon-list-item a { justify-content: flex-end; text-align: right; }
+  .layout-widget.layout-mobile_extra-align-right .layout-icon-list-items { justify-content: flex-end; }
+  .layout-widget:not(.layout-mobile_extra-align-right) .layout-icon-list-item::after { left: 0px; }
+  .layout-widget:not(.layout-mobile_extra-align-left) .layout-icon-list-item::after { right: 0px; }
+}
+@media (max-width: 767px) {
+  .layout-widget.layout-mobile-align-center .layout-icon-list-item, .layout-widget.layout-mobile-align-center .layout-icon-list-item a { justify-content: center; }
+  .layout-widget.layout-mobile-align-center .layout-icon-list-item::after { margin: auto; }
+  .layout-widget.layout-mobile-align-center .layout-inline-items { justify-content: center; }
+  .layout-widget.layout-mobile-align-left .layout-icon-list-item, .layout-widget.layout-mobile-align-left .layout-icon-list-item a { justify-content: flex-start; text-align: left; }
+  .layout-widget.layout-mobile-align-left .layout-inline-items { justify-content: flex-start; }
+  .layout-widget.layout-mobile-align-right .layout-icon-list-item, .layout-widget.layout-mobile-align-right .layout-icon-list-item a { justify-content: flex-end; text-align: right; }
+  .layout-widget.layout-mobile-align-right .layout-icon-list-items { justify-content: flex-end; }
+  .layout-widget:not(.layout-mobile-align-right) .layout-icon-list-item::after { left: 0px; }
+  .layout-widget:not(.layout-mobile-align-left) .layout-icon-list-item::after { right: 0px; }
+}
+#left-area ul.layout-icon-list-items, .layout .layout-element ul.layout-icon-list-items, .layout-edit-area .layout-element ul.layout-icon-list-items { padding: 0px; }

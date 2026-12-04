@@ -1,0 +1,68 @@
+[
+  {
+    "source": "https://thearcitech.com/wp-content/plugins/rt-elements/assets/images/banner/24.jpg",
+    "local": "/assets/images/24-10153273ac.jpg",
+    "required": false,
+    "error": "HTTP 404"
+  },
+  {
+    "source": "https://thearcitech.com/wp-content/plugins/rt-elements/assets/images/working-process/icon/03.svg",
+    "local": "/assets/images/03-d5a9200a30.svg",
+    "required": false,
+    "error": "HTTP 404"
+  },
+  {
+    "source": "https://thearcitech.com/wp-content/plugins/rt-elements/assets/images/product/03.webp",
+    "local": "/assets/images/03-6760de1c35.webp",
+    "required": false,
+    "error": "HTTP 404"
+  },
+  {
+    "source": "https://thearcitech.com/wp-content/plugins/rt-elements/assets/images/video/play-icon.png",
+    "local": "/assets/images/play-icon-28b11909d2.png",
+    "required": false,
+    "error": "HTTP 404"
+  },
+  {
+    "source": "https://thearcitech.com/wp-content/plugins/rt-elements/assets/images/working-process/icon/01.svg",
+    "local": "/assets/images/01-406be09a94.svg",
+    "required": false,
+    "error": "HTTP 404"
+  },
+  {
+    "source": "https://thearcitech.com/wp-content/plugins/rt-elements/assets/images/working-process/icon/02.svg",
+    "local": "/assets/images/02-eccb425d59.svg",
+    "required": false,
+    "error": "HTTP 404"
+  },
+  {
+    "source": "https://thearcitech.com/wp-content/plugins/rt-elements/assets/images/banner/25.jpg",
+    "local": "/assets/images/25-616c55d697.jpg",
+    "required": false,
+    "error": "HTTP 404"
+  },
+  {
+    "source": "https://thearcitech.com/wp-content/plugins/rt-elements/assets/images/working-process/icon/04.svg",
+    "local": "/assets/images/04-dfb56a8b41.svg",
+    "required": false,
+    "error": "HTTP 404"
+  },
+  {
+    "source": "https://thearcitech.com/wp-content/plugins/rt-elements/assets/images/blog/15.jpg",
+    "local": "/assets/images/15-7ab8844564.jpg",
+    "required": false,
+    "error": "HTTP 404"
+  },
+  {
+    "source": "https://thearcitech.com/wp-content/plugins/rt-elements/assets/images/banner/19.png",
+    "local": "/assets/images/19-cee5682601.png",
+    "required": false,
+    "error": "HTTP 404"
+  },
+  {
+    "source": "https://thearcitech.com/wp-content/plugins/rt-elements/assets/images/about/11.jpg",
+    "local": "/assets/images/11-f06081dcd9.jpg",
+    "required": false,
+    "error": "HTTP 404"
+  }
+]

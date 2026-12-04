@@ -1,0 +1,6 @@
+.layout-widget-heading .layout-heading-title[class*="layout-size-"] > a { color: inherit; font-size: inherit; line-height: inherit; }
+.layout-widget-heading .layout-heading-title.layout-size-small { font-size: 15px; }
+.layout-widget-heading .layout-heading-title.layout-size-medium { font-size: 19px; }
+.layout-widget-heading .layout-heading-title.layout-size-large { font-size: 29px; }
+.layout-widget-heading .layout-heading-title.layout-size-xl { font-size: 39px; }
+.layout-widget-heading .layout-heading-title.layout-size-xxl { font-size: 59px; }

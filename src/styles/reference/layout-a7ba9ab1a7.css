@@ -1,0 +1,4 @@
+.layout-widget-image-carousel .swiper { position: static; }
+.layout-widget-image-carousel .swiper .swiper-slide figure { line-height: inherit; }
+.layout-widget-image-carousel .swiper-slide { text-align: center; }
+.layout-image-carousel-wrapper:not(.swiper-initialized) .swiper-slide { max-width: calc(100% / var(--e-image-carousel-slides-to-show, 3)); }

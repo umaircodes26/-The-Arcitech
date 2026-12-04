@@ -1,0 +1,120 @@
+.layout-1475 .layout-element.layout-element-5d1cd0d { --display: flex; --margin-top: 0px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; --padding-top: 240px; --padding-bottom: 120px; --padding-left: 30px; --padding-right: 30px; }
+.layout-1475 .layout-element.layout-element-5d1cd0d.e-con { --flex-grow: 0; --flex-shrink: 0; }
+.layout-1475 .layout-element.layout-element-0efdd52 { --display: flex; --flex-direction: row; --container-widget-width: calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% ); --container-widget-height: 100%; --container-widget-flex-grow: 1; --container-widget-align-self: stretch; --flex-wrap-mobile: wrap; --justify-content: space-between; --align-items: center; --margin-top: 0px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; --padding-top: 0px; --padding-bottom: 0px; --padding-left: 0px; --padding-right: 0px; }
+.layout-1475 .layout-element.layout-element-cbf7213 { --display: flex; --flex-direction: column; --container-widget-width: 100%; --container-widget-height: initial; --container-widget-flex-grow: 0; --container-widget-align-self: initial; --flex-wrap-mobile: wrap; --margin-top: 0px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; --padding-top: 0px; --padding-bottom: 0px; --padding-left: 0px; --padding-right: 0px; }
+.layout-1475 .layout-element.layout-element-cbf7213.e-con { --flex-grow: 0; --flex-shrink: 0; }
+.layout-1475 .layout-element.layout-element-1b2431b .main-page-title-service-left-area .left .title-page { color: rgb(20, 20, 20); margin: 0px 0px 20px; }
+.layout-1475 .layout-element.layout-element-c9ceec3 > .layout-widget-container { margin: 0px; padding: 30px 20px 0px 0px; border-style: solid; border-width: 1px 0px 0px; border-color: rgb(187, 187, 187); }
+.layout-1475 .layout-element.layout-element-daec01f { --display: flex; --flex-direction: row; --container-widget-width: calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% ); --container-widget-height: 100%; --container-widget-flex-grow: 1; --container-widget-align-self: stretch; --flex-wrap-mobile: wrap; --justify-content: space-between; --align-items: flex-start; --margin-top: 0px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; --padding-top: 50px; --padding-bottom: 0px; --padding-left: 0px; --padding-right: 0px; }
+.layout-1475 .layout-element.layout-element-daec01f.e-con { --flex-grow: 0; --flex-shrink: 0; }
+.layout-1475 .layout-element.layout-element-a7c7832 { --display: flex; --margin-top: 0px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; --padding-top: 0px; --padding-bottom: 0px; --padding-left: 0px; --padding-right: 0px; }
+.layout-1475 .layout-element.layout-element-9de235c { --display: flex; --flex-direction: column; --container-widget-width: 100%; --container-widget-height: initial; --container-widget-flex-grow: 0; --container-widget-align-self: initial; --flex-wrap-mobile: wrap; --margin-top: 0px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; --padding-top: 0px; --padding-bottom: 0px; --padding-left: 0px; --padding-right: 0px; }
+.layout-1475 .layout-element.layout-element-680dd26 > .layout-widget-container { margin: 30px 0px 0px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-680dd26 .layout-heading-title { font-size: 30px; }
+.layout-1475 .layout-element.layout-element-edc81a8 { width: var( --container-widget-width, 90% ); max-width: 90%; --container-widget-width: 90%; --container-widget-flex-grow: 0; }
+.layout-1475 .layout-element.layout-element-edc81a8 > .layout-widget-container { margin: 0px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-c5f9528 { --display: flex; --flex-direction: row; --container-widget-width: initial; --container-widget-height: 100%; --container-widget-flex-grow: 1; --container-widget-align-self: stretch; --flex-wrap-mobile: wrap; --justify-content: space-between; --margin-top: 0px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; --padding-top: 30px; --padding-bottom: 25px; --padding-left: 0px; --padding-right: 0px; }
+.layout-1475 .layout-element.layout-element-a07e360 { --display: flex; --flex-direction: column; --container-widget-width: 100%; --container-widget-height: initial; --container-widget-flex-grow: 0; --container-widget-align-self: initial; --flex-wrap-mobile: wrap; --margin-top: 0px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; --padding-top: 60px; --padding-bottom: 50px; --padding-left: 30px; --padding-right: 30px; }
+.layout-1475 .layout-element.layout-element-de68cb2 > .layout-widget-container { margin: -22px 0px 0px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-f723806 { --display: flex; --flex-direction: column; --container-widget-width: 100%; --container-widget-height: initial; --container-widget-flex-grow: 0; --container-widget-align-self: initial; --flex-wrap-mobile: wrap; --margin-top: 0px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; --padding-top: 60px; --padding-bottom: 50px; --padding-left: 30px; --padding-right: 30px; }
+.layout-1475 .layout-element.layout-element-f723806:not(.layout-motion-effects-element-type-background), .layout-1475 .layout-element.layout-element-f723806 > .layout-motion-effects-container > .layout-motion-effects-layer { background-color: rgb(42, 42, 42); }
+.layout-1475 .layout-element.layout-element-44e742e > .layout-widget-container { margin: -22px 0px 0px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-44e742e { text-align: left; color: rgb(255, 255, 255); }
+.layout-1475 .layout-element.layout-element-f26323d { --display: flex; --flex-direction: column; --container-widget-width: 100%; --container-widget-height: initial; --container-widget-flex-grow: 0; --container-widget-align-self: initial; --flex-wrap-mobile: wrap; --margin-top: 0px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; --padding-top: 60px; --padding-bottom: 50px; --padding-left: 30px; --padding-right: 30px; }
+.layout-1475 .layout-element.layout-element-6d5961d > .layout-widget-container { margin: -22px 0px 0px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-2041bdc { --display: flex; --flex-direction: column; --container-widget-width: 100%; --container-widget-height: initial; --container-widget-flex-grow: 0; --container-widget-align-self: initial; --flex-wrap-mobile: wrap; --margin-top: 0px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; --padding-top: 40px; --padding-bottom: 50px; --padding-left: 0px; --padding-right: 0px; }
+.layout-1475 .layout-element.layout-element-d290ba2 > .layout-widget-container { margin: 0px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-d290ba2 { text-align: left; }
+.layout-1475 .layout-element.layout-element-d290ba2 .layout-heading-title { font-size: 60px; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-a73c03a { width: var( --container-widget-width, 93% ); max-width: 93%; --container-widget-width: 93%; --container-widget-flex-grow: 0; }
+.layout-1475 .layout-element.layout-element-a73c03a > .layout-widget-container { margin: -20px 0px 0px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-9fa5eee { width: var( --container-widget-width, 93% ); max-width: 93%; --container-widget-width: 93%; --container-widget-flex-grow: 0; }
+.layout-1475 .layout-element.layout-element-9fa5eee > .layout-widget-container { margin: 10px 0px 0px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-97951d4 { --display: flex; --flex-direction: row; --container-widget-width: initial; --container-widget-height: 100%; --container-widget-flex-grow: 1; --container-widget-align-self: stretch; --flex-wrap-mobile: wrap; --margin-top: 0px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; --padding-top: 0px; --padding-bottom: 0px; --padding-left: 0px; --padding-right: 0px; }
+.layout-1475 .layout-element.layout-element-7968a86 { width: var( --container-widget-width, 40% ); max-width: 40%; --container-widget-width: 40%; --container-widget-flex-grow: 0; text-align: left; }
+.layout-1475 .layout-element.layout-element-7968a86 img { height: 100%; }
+.layout-1475 .layout-element.layout-element-bdae6ca { width: var( --container-widget-width, 60% ); max-width: 60%; --container-widget-width: 60%; --container-widget-flex-grow: 0; text-align: left; }
+.layout-1475 .layout-element.layout-element-bdae6ca img { height: 100%; }
+.layout-1475 .layout-element.layout-element-51a1799 > .layout-widget-container { margin: 30px 0px 0px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-51a1799 { text-align: left; }
+.layout-1475 .layout-element.layout-element-51a1799 .layout-heading-title { font-size: 37px; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-4789a34 > .layout-widget-container { margin: 20px 0px -10px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-4789a34 { text-align: left; }
+.layout-1475 .layout-element.layout-element-4789a34 .layout-heading-title { font-size: 25px; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-a06b8ca { width: var( --container-widget-width, 93% ); max-width: 93%; --container-widget-width: 93%; --container-widget-flex-grow: 0; text-align: left; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-a06b8ca > .layout-widget-container { margin: 0px 0px -30px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-29404bc > .layout-widget-container { margin: 20px 0px -10px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-29404bc { text-align: left; }
+.layout-1475 .layout-element.layout-element-29404bc .layout-heading-title { font-size: 25px; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-dd410cb { width: var( --container-widget-width, 93% ); max-width: 93%; --container-widget-width: 93%; --container-widget-flex-grow: 0; text-align: left; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-dd410cb > .layout-widget-container { margin: 0px 0px -30px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-6cc3e73 > .layout-widget-container { margin: 20px 0px -10px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-6cc3e73 { text-align: left; }
+.layout-1475 .layout-element.layout-element-6cc3e73 .layout-heading-title { font-size: 25px; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-9e87275 { width: var( --container-widget-width, 93% ); max-width: 93%; --container-widget-width: 93%; --container-widget-flex-grow: 0; text-align: left; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-9e87275 > .layout-widget-container { margin: 0px 0px -30px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-0b786eb > .layout-widget-container { margin: 20px 0px -10px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-0b786eb { text-align: left; }
+.layout-1475 .layout-element.layout-element-0b786eb .layout-heading-title { font-size: 25px; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-9eb7f62 { width: var( --container-widget-width, 93% ); max-width: 93%; --container-widget-width: 93%; --container-widget-flex-grow: 0; text-align: left; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-9eb7f62 > .layout-widget-container { margin: 0px 0px -30px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-a5fcb71 > .layout-widget-container { margin: 20px 0px -10px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-a5fcb71 { text-align: left; }
+.layout-1475 .layout-element.layout-element-a5fcb71 .layout-heading-title { font-size: 25px; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-6d93b92 { width: var( --container-widget-width, 93% ); max-width: 93%; --container-widget-width: 93%; --container-widget-flex-grow: 0; text-align: left; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-6d93b92 > .layout-widget-container { margin: 0px 0px -30px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-eef9ef7 > .layout-widget-container { margin: 20px 0px -10px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-eef9ef7 { text-align: left; }
+.layout-1475 .layout-element.layout-element-eef9ef7 .layout-heading-title { font-size: 25px; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-717c329 { width: var( --container-widget-width, 93% ); max-width: 93%; --container-widget-width: 93%; --container-widget-flex-grow: 0; text-align: left; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-717c329 > .layout-widget-container { margin: 0px 0px -30px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-774e5e6 > .layout-widget-container { margin: 20px 0px -10px; padding: 0px; }
+.layout-1475 .layout-element.layout-element-774e5e6 { text-align: left; }
+.layout-1475 .layout-element.layout-element-774e5e6 .layout-heading-title { font-size: 25px; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-46bfacc { width: var( --container-widget-width, 93% ); max-width: 93%; --container-widget-width: 93%; --container-widget-flex-grow: 0; text-align: left; color: rgb(0, 0, 0); }
+.layout-1475 .layout-element.layout-element-46bfacc > .layout-widget-container { margin: 0px 0px -30px; padding: 0px; }
+.secondary_btn i { border-style: solid; border-width: 1px; border-color: rgb(212, 211, 211); }
+.secondary_btn i { border-style: solid; border-width: 1px; border-color: rgb(212, 211, 211); }
+.secondary_btn i { border-style: solid; border-width: 1px; border-color: rgb(212, 211, 211); }
+.secondary_btn i { border-style: solid; border-width: 1px; border-color: rgb(212, 211, 211); }
+.secondary_btn i { border-style: solid; border-width: 1px; border-color: rgb(212, 211, 211); }
+.secondary_btn i { border-style: solid; border-width: 1px; border-color: rgb(212, 211, 211); }
+.layout-1475 .layout-element.layout-element-3cf7ec2 { --display: flex; }
+.layout-1475 .layout-element.layout-element-cbd437f > .layout-widget-container { margin: 0px; padding: 0px 0px 15px; }
+.layout-1475 .layout-element.layout-element-cbd437f .react-button { text-align: center; }
+@media (max-width: 1024px) {
+  .layout-1475 .layout-element.layout-element-daec01f { --flex-direction: column; --container-widget-width: calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% ); --container-widget-height: initial; --container-widget-flex-grow: 0; --container-widget-align-self: initial; --flex-wrap-mobile: wrap; --justify-content: flex-end; --align-items: flex-start; --padding-top: 80px; --padding-bottom: 0px; --padding-left: 0px; --padding-right: 0px; }
+}
+@media (min-width: 768px) {
+  .layout-1475 .layout-element.layout-element-0efdd52 { --content-width: 1620px; }
+  .layout-1475 .layout-element.layout-element-cbf7213 { --width: 93.942%; }
+  .layout-1475 .layout-element.layout-element-daec01f { --width: 99.922%; }
+  .layout-1475 .layout-element.layout-element-a7c7832 { --width: 100%; }
+  .layout-1475 .layout-element.layout-element-a07e360 { --width: 100%; }
+  .layout-1475 .layout-element.layout-element-f723806 { --width: 100%; }
+  .layout-1475 .layout-element.layout-element-f26323d { --width: 100%; }
+}
+@media (max-width: 1024px) and (min-width: 768px) {
+  .layout-1475 .layout-element.layout-element-cbf7213 { --width: 90%; }
+  .layout-1475 .layout-element.layout-element-a7c7832 { --width: 100%; }
+}
+@media (max-width: 767px) {
+  .layout-1475 .layout-element.layout-element-5d1cd0d { --padding-top: 100px; --padding-bottom: 60px; --padding-left: 20px; --padding-right: 20px; }
+  .layout-1475 .layout-element.layout-element-daec01f { --padding-top: 50px; --padding-bottom: 0px; --padding-left: 0px; --padding-right: 0px; }
+  .layout-1475 .layout-element.layout-element-c5f9528 { --padding-top: 0px; --padding-bottom: 15px; --padding-left: 0px; --padding-right: 0px; }
+  .layout-1475 .layout-element.layout-element-a07e360 { --margin-top: 15px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; }
+  .layout-1475 .layout-element.layout-element-de68cb2 > .layout-widget-container { margin: -20px 0px 0px; }
+  .layout-1475 .layout-element.layout-element-f723806 { --margin-top: 15px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; }
+  .layout-1475 .layout-element.layout-element-44e742e > .layout-widget-container { margin: -20px 0px 0px; }
+  .layout-1475 .layout-element.layout-element-f26323d { --margin-top: 15px; --margin-bottom: 0px; --margin-left: 0px; --margin-right: 0px; }
+  .layout-1475 .layout-element.layout-element-6d5961d > .layout-widget-container { margin: -20px 0px 0px; }
+  .layout-1475 .layout-element.layout-element-d290ba2 .layout-heading-title { font-size: 25px; }
+  .layout-1475 .layout-element.layout-element-51a1799 .layout-heading-title { font-size: 25px; }
+  .layout-1475 .layout-element.layout-element-4789a34 .layout-heading-title { font-size: 25px; }
+  .layout-1475 .layout-element.layout-element-29404bc .layout-heading-title { font-size: 25px; }
+  .layout-1475 .layout-element.layout-element-6cc3e73 .layout-heading-title { font-size: 25px; }
+  .layout-1475 .layout-element.layout-element-0b786eb .layout-heading-title { font-size: 25px; }
+  .layout-1475 .layout-element.layout-element-a5fcb71 .layout-heading-title { font-size: 25px; }
+  .layout-1475 .layout-element.layout-element-eef9ef7 .layout-heading-title { font-size: 25px; }
+  .layout-1475 .layout-element.layout-element-774e5e6 .layout-heading-title { font-size: 25px; }
+}

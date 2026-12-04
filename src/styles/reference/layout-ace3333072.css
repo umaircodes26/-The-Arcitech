@@ -1,0 +1,12 @@
+.pricingcontrol .rts-text-anim.description { height: 270px; overflow-y: scroll; padding: 10px 15px !important; }
+.pricingcontrol .rts-text-anim.description::-webkit-scrollbar { width: 10px; }
+.pricingcontrol .rts-text-anim.description::-webkit-scrollbar-track { background: rgb(241, 241, 241); }
+.pricingcontrol .rts-text-anim.description::-webkit-scrollbar-thumb { background: rgb(136, 136, 136); }
+.pricingcontrol .rts-text-anim.description::-webkit-scrollbar-thumb:hover { background: rgb(85, 85, 85); }
+.pricingcontrol .layout-widget-react-heading { width: 100%; }
+[data-theme="dark"] .rts-text-anim.description ul li { color: white; }
+.pricingcontrol .rts-text-anim.description ul { margin: 5px 10px; }
+.services-template .rts_header__switch.header__switch--wrapper { display: none; }
+.portsty .pa-gallery-img-container img { object-position: center top; transition: 10s !important; }
+.portsty .premium-gallery-item:hover img { object-position: center bottom; transition: 10s !important; }
+.single-services .bg-remove { background-color: rgb(17, 17, 17) !important; }

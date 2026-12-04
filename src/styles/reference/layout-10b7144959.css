@@ -1,0 +1,62 @@
+.layout-3279 .layout-element.layout-element-a8ef668 { --display: flex; --flex-direction: column; --container-widget-width: calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% ); --container-widget-height: initial; --container-widget-flex-grow: 0; --container-widget-align-self: initial; --flex-wrap-mobile: wrap; --justify-content: center; --align-items: center; }
+.layout-3279 .layout-element.layout-element-ec58d00 { width: 100%; max-width: 100%; }
+.layout-3279 .layout-element.layout-element-ec58d00.layout-element { --align-self: stretch; }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input { padding: 16px 135px 16px 46px; border-radius: 0px; }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input-file-upload-label { padding: 16px 135px 16px 46px; }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input-calculation-total { padding: 16px 135px 16px 46px; }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf_select__control, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__control .mf_multiselect__value-container, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__option, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__menu-notice--no-options { padding: 16px 135px 16px 46px; }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input-wrapper .range-slider { padding: 16px 135px 16px 46px; }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input, .layout-3279 .layout-element.layout-element-ec58d00 .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-wrapper .iti--separate-dial-code .iti__selected-flag, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-wrapper .iti--separate-dial-code .iti__selected-dial-code { color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .irs--round .irs-bar, .layout-3279 .layout-element.layout-element-ec58d00 .irs--round .irs-from, .layout-3279 .layout-element.layout-element-ec58d00 .irs--round .irs-to, .layout-3279 .layout-element.layout-element-ec58d00 .irs--round .irs-single { background-color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .irs--round .irs-handle { border-color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .irs--round .irs-from::before, .layout-3279 .layout-element.layout-element-ec58d00 .irs--round .irs-to::before, .layout-3279 .layout-element.layout-element-ec58d00 .irs--round .irs-single::before { border-top-color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf_select__single-value { color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input-wrapper { border-color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input-wrapper .input-range__track--active { background-color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input-wrapper .asRange .asRange-pointer .asRange-tip { background-color: rgb(0, 0, 0); border-color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input-file-upload-label, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-calculation-total { color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input-file-upload-label svg path { stroke: rgb(0, 0, 0); fill: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__multi-value__label, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__multi-value__remove, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__menu-notice--no-options { color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-file-upload-label, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-wrapper .iti--separate-dial-code .iti__selected-flag, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-calculation-total, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-select > .mf_select__control, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-multiselect .mf_multiselect__control, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__option { border-style: none; }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input:hover, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-wrapper:hover .iti--separate-dial-code .iti__selected-flag, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-wrapper:hover .iti--separate-dial-code .iti__selected-dial-code { color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .irs--round .irs-handle:hover { border-color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input-file-upload-label:hover { color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input:hover .mf_select__single-value { color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-file-upload-container:hover .mf-input-file-upload-label svg path { stroke: rgb(0, 0, 0); fill: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__multi-value:hover .mf_multiselect__multi-value__label, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__multi-value:hover .mf_multiselect__multi-value__remove, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__menu-notice--no-options:hover { color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input:focus, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-wrapper:focus .iti--separate-dial-code .iti__selected-flag, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-wrapper:focus .iti--separate-dial-code .iti__selected-dial-code { color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .irs--round .irs-handle:focus { border-color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-file-upload-container:focus .mf-input-file-upload-label, .layout-3279 .layout-element.layout-element-ec58d00 .mf-file-upload-container:focus .mf-image-label, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-calculation-total:focus { color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input > .mf_select__control--is-focused .mf_select__single-value { color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-file-upload-container:focus .mf-input-file-upload-label svg path { stroke: rgb(0, 0, 0); fill: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input-calculation-total:focus, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__option:focus, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__multi-value:focus .mf_multiselect__multi-value__label, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__multi-value:focus .mf_multiselect__multi-value__remove, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__menu-notice--no-options:focus { color: rgb(0, 0, 0); }
+.layout-3279 .layout-element.layout-element-ec58d00 .input-range .input-range__track { border-radius: 0px; }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-file-upload-container .mf-input-file-upload-label, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-wrapper .iti--separate-dial-code .iti__selected-flag, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-calculation-total { border-radius: 0px; }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input-select > .mf_select__control, .layout-3279 .layout-element.layout-element-ec58d00 .mf-input-multiselect .mf_multiselect__control, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__option, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__multi-value__label, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__multi-value__remove, .layout-3279 .layout-element.layout-element-ec58d00 .mf_multiselect__menu-notice--no-options { border-radius: 0px; }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input:not([type="submit"]):not([type="checkbox"]):not([type="radio"])::-webkit-input-placeholder { color: rgb(201, 193, 193); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-time-input::before { color: rgb(201, 193, 193); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-input::-webkit-input-placeholder { color: rgb(201, 193, 193); }
+.layout-3279 .layout-element.layout-element-ec58d00 :is(.mf_select__placeholder, .mf_multiselect__placeholder) { color: rgb(201, 193, 193); }
+.layout-3279 .layout-element.layout-element-ec58d00 .mf-error-message { color: rgb(255, 0, 0); }
+.layout-3279 .layout-element.layout-element-8b43c13 { width: auto; top: 30%; }
+body:not(.rtl) .layout-3279 .layout-element.layout-element-8b43c13 { left: 25px; }
+body.rtl .layout-3279 .layout-element.layout-element-8b43c13 { right: 25px; }
+.layout-3279 .layout-element.layout-element-8b43c13.layout-view-stacked .layout-icon { background-color: rgb(20, 20, 20); }
+.layout-3279 .layout-element.layout-element-8b43c13.layout-view-framed .layout-icon, .layout-3279 .layout-element.layout-element-8b43c13.layout-view-default .layout-icon { color: rgb(20, 20, 20); border-color: rgb(20, 20, 20); }
+.layout-3279 .layout-element.layout-element-8b43c13.layout-view-framed .layout-icon, .layout-3279 .layout-element.layout-element-8b43c13.layout-view-default .layout-icon svg { fill: rgb(20, 20, 20); }
+.layout-3279 .layout-element.layout-element-8b43c13 .layout-icon { font-size: 16px; }
+.layout-3279 .layout-element.layout-element-8b43c13 .layout-icon svg { height: 16px; }
+.layout-3279 .layout-element.layout-element-4c9db94 .mf-btn-wraper { text-align: justify; }
+.layout-3279 .layout-element.layout-element-4c9db94 .metform-btn { background-color: rgb(20, 20, 20); padding: 10px 22px; font-size: 14px; font-weight: 600; line-height: 18px; color: rgb(255, 255, 255); border-style: none; border-radius: 3px; box-shadow: rgba(0, 0, 0, 0.5) 0px 0px 0px 0px; }
+.layout-3279 .layout-element.layout-element-4c9db94 { width: var( --container-widget-width, 120px ); max-width: 120px; --container-widget-width: 120px; --container-widget-flex-grow: 0; bottom: 32%; }
+.layout-3279 .layout-element.layout-element-4c9db94 > .layout-widget-container { padding: 0px; }
+.layout-3279 .layout-element.layout-element-4c9db94.layout-element { --align-self: center; }
+body:not(.rtl) .layout-3279 .layout-element.layout-element-4c9db94 { right: 20px; }
+body.rtl .layout-3279 .layout-element.layout-element-4c9db94 { left: 20px; }
+.layout-3279 .layout-element.layout-element-4c9db94 .metform-btn:hover { color: rgb(255, 255, 255); }
+.layout-3279 .layout-element.layout-element-4c9db94 .metform-btn:focus { color: rgb(255, 255, 255); }
+@media (max-width: 767px) {
+  body:not(.rtl) .layout-3279 .layout-element.layout-element-8b43c13 { left: 25px; }
+  body.rtl .layout-3279 .layout-element.layout-element-8b43c13 { right: 25px; }
+  .layout-3279 .layout-element.layout-element-4c9db94 { --container-widget-width: 116px; --container-widget-flex-grow: 0; width: var( --container-widget-width, 116px ); max-width: 116px; }
+}
