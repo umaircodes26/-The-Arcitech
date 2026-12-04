@@ -14,6 +14,8 @@ The preview uses `http://127.0.0.1:4173/`. Set `PORT` to use a different port. R
 
 ## Deployment
 
+GitHub Pages publishes `dist/` through `.github/workflows/pages.yml`. Set the Pages source to **GitHub Actions**. The workflow reads the Pages base path automatically, builds the site, and deploys on pushes to `main`. For other hosts that serve under a subdirectory, set `ARCITECH_BASE_PATH` during the build.
+
 Run `npm run build` and publish the contents of `dist/` at the site root. Serve each route directory’s `index.html` and allow byte-range requests for the MP4. The map remains a Google Maps embed. The deployed JavaScript, original typefaces, and website artwork are local.
 
 Contact and newsletter delivery require a real endpoint. Set `ARCITECH_FORM_ENDPOINT` before building to connect one. The frontend sends `POST` JSON in the form `{ form, fields }`, where `form` is `contact` or `newsletter`. The endpoint must validate the data and handle delivery. For a different origin, it must allow the deployment origin through CORS. With no endpoint, the forms validate input and display an unavailable status. Search indexes local page content and works on a static host.

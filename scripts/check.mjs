@@ -6,7 +6,8 @@ import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
 import { routes } from './routes.mjs';
 
-const root = process.env.ARCITECH_LOCAL_URL || 'http://127.0.0.1:4173';
+const root = (process.env.ARCITECH_LOCAL_URL || 'http://127.0.0.1:4173').replace(/\/+$/, '');
+const basePath = new URL(root).pathname.replace(/\/+$/, '');
 const reference = process.env.ARCITECH_AUDIT_DIR;
 const refreshedReference = process.env.ARCITECH_REFRESHED_AUDIT_DIR;
 const artifacts = process.env.ARCITECH_ARTIFACTS || 'artifacts';
@@ -76,9 +77,10 @@ async function capture(route, profile) {
   const page = await browser.newPage(pageOptions(profile));
   const pageErrors = [];
   const broken = [];
+  const origin = new URL(root).origin;
   page.on('pageerror', error => pageErrors.push(error.message));
   page.on('response', response => {
-    if (response.url().startsWith(root) && response.status() >= 400) broken.push(response.url());
+    if (new URL(response.url()).origin === origin && response.status() >= 400) broken.push(response.url());
   });
   try {
     const response = await page.goto(root + route.path, { waitUntil: 'domcontentloaded' });
@@ -149,7 +151,8 @@ async function capture(route, profile) {
     assert.deepEqual(pageErrors, [], name + ' has runtime errors');
     assert.deepEqual(broken, [], name + ' has failed local responses');
     assert.deepEqual(measurements.failedImages, [], name + ' has missing visible images');
-    assert.ok(measurements.routes.every(link => testedRoutes.has(link)), name + ' has an unmapped internal route');
+    assert.ok(measurements.routes.every(link => link.startsWith(basePath + '/')
+      && testedRoutes.has(link.slice(basePath.length))), name + ' has an unmapped internal route');
     console.log(name, measurements.height, entry.comparison?.referenceSize[1] ?? '', entry.comparison?.bands[0].differentPixelsPercent ?? '');
   } catch (error) {
     failures.push({ name, error: error.message });
@@ -170,7 +173,7 @@ async function interactions() {
     await desktop.locator('.search-input').fill('branding');
     await desktop.locator('.search-input').press('Enter');
     await desktop.waitForURL('**/search/?s=branding');
-    await desktop.locator('#site-search-results a[href="/services/branding-design/"]').waitFor();
+    await desktop.locator(`#site-search-results a[href="${basePath}/services/branding-design/"]`).waitFor();
 
     await desktop.goto(root + '/portfolio/');
     await settle(desktop);

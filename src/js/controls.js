@@ -203,7 +203,7 @@ export async function siteSearch() {
     return;
   }
   try {
-    const response = await fetch('/assets/search-index.json');
+    const response = await fetch(new URL('../search-index.json', import.meta.url));
     if (!response.ok) throw new Error('Search index unavailable');
     const index = await response.json();
     const needle = query.toLocaleLowerCase();
