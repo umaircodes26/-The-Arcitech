@@ -127,7 +127,9 @@ export function sliders() {
 function lineReveals() {
   if (!SplitText) return;
   gsap.matchMedia().add('(min-width: 551px) and (prefers-reduced-motion: no-preference)', () => {
-    const splits = all('#content .quote, #content .quote-2, #colophon .quote').map(heading => {
+    const titles = all('#content .quote, #content .quote-2, #colophon .quote')
+      .filter(element => !element.querySelector('h1, h2, h3, h4, h5, h6'));
+    const splits = titles.map(heading => {
       const alternate = heading.classList.contains('quote-2');
       return SplitText.create(heading, {
         type: alternate ? 'lines' : 'lines,words,chars',
