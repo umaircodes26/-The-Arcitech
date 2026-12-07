@@ -142,6 +142,16 @@ async function checkAboutCounters(page) {
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
 }
 
+async function checkResponsiveHeading(page, selector, expectedTop, expectedHeight) {
+  const measured = await page.locator(selector).evaluate(heading => {
+    const box = heading.getBoundingClientRect();
+    const section = heading.closest('.e-parent').getBoundingClientRect();
+    return { top: box.top - section.top, height: box.height };
+  });
+  assert.ok(Math.abs(measured.top - expectedTop) < 1, `Heading top was ${measured.top}`);
+  assert.ok(Math.abs(measured.height - expectedHeight) < 1, `Heading height was ${measured.height}`);
+}
+
 async function checkHomeScrollEffects(page) {
   const effects = await page.evaluate(() => {
     const badge = document.querySelector('.scroll-down-circle-3');
@@ -149,6 +159,7 @@ async function checkHomeScrollEffects(page) {
     const link = button.querySelector('a');
     const shape = document.querySelector('.shape-image');
     const triggers = window.ScrollTrigger.getAll();
+    const linkLeft = link.getBoundingClientRect().left - Number(window.gsap.getProperty(button, 'x'));
     const range = target => {
       const trigger = triggers.find(entry => entry.vars.scrub === true && entry.animation.targets?.().includes(target));
       return { start: trigger.start, end: trigger.end };
@@ -156,6 +167,7 @@ async function checkHomeScrollEffects(page) {
     return {
       badge: range(badge), button: range(button), shapeY: shape.getBoundingClientRect().top,
       buttonInset: link.getBoundingClientRect().left - button.getBoundingClientRect().left,
+      buttonDistance: innerWidth <= 575 ? Math.min(300, Math.max(0, linkLeft - 10)) : 300,
     };
   });
   assert.ok(Math.abs(effects.buttonInset - (page.viewportSize().width < 576 ? 45 : 5)) < 0.5);
@@ -171,12 +183,14 @@ async function checkHomeScrollEffects(page) {
       const progress = ({ start, end }) => Math.max(0, Math.min(1, (top - start) / (end - start)));
       const badge = read('.scroll-down-circle-3');
       const button = read('.scroll-down-circle-4');
+      const link = document.querySelector('.scroll-down-circle-4 a').getBoundingClientRect();
       const shape = document.querySelector('.shape-image').getBoundingClientRect();
       return Math.abs(badge.matrix.m42 + 300 * progress(effects.badge)) < 0.5
         && Math.abs(badge.opacity - (1 - progress(effects.badge))) < 0.01
-        && Math.abs(button.matrix.m41 + 300 * progress(effects.button)) < 0.5
+        && Math.abs(button.matrix.m41 + effects.buttonDistance * progress(effects.button)) < 0.5
         && Math.abs(button.opacity - (1 - progress(effects.button))) < 0.01
-        && Math.abs(shape.top + top - effects.shapeY) < 0.5;
+        && Math.abs(shape.top + top - effects.shapeY) < 0.5
+        && (innerWidth > 575 || link.left >= 9.5 && link.right <= innerWidth);
     }, { effects, top });
   }
   const backgroundImages = await page.evaluate(() => {
@@ -212,7 +226,42 @@ async function capture(route, profile) {
     assert.equal(response.status(), 200, route.path);
     await settle(page);
     const homeEffects = route.name === 'home' ? await checkHomeScrollEffects(page) : undefined;
-    if (route.name === 'about-us') await checkAboutCounters(page);
+    if (route.name === 'home' && profile.name === 'tablet') {
+      await checkResponsiveHeading(page, '.layout-element-10ea850 h2', 208, 96);
+      const edges = await page.locator('.layout-element-62d40f2').evaluate(panel =>
+        [panel, panel.querySelector('.layout-element-e238be4 img')].map(element => {
+          const box = element.getBoundingClientRect();
+          return [box.left, box.right];
+        }));
+      assert.ok(edges.every(([left, right]) => left >= 0 && right <= profile.width));
+    }
+    if (route.name === 'home' && profile.name === 'mobile') {
+      const card = page.locator('.layout-element-0d1b8dc .single-item-service-one a').last();
+      await card.scrollIntoViewIfNeeded();
+      await card.hover();
+      await card.evaluate(async link => {
+        const title = link.querySelector('.list-title');
+        await Promise.allSettled(title.getAnimations().map(animation => animation.finished));
+      });
+      await page.waitForFunction(() => {
+        const link = [...document.querySelectorAll('.layout-element-0d1b8dc .single-item-service-one a')].at(-1);
+        if (!link.matches(':hover')) return false;
+        const bounds = link.getBoundingClientRect();
+        return [...link.querySelectorAll('h3, p')].every(element => {
+          const text = document.createRange();
+          text.selectNodeContents(element);
+          const box = text.getBoundingClientRect();
+          return box.left >= bounds.left - 1 && box.right <= bounds.right + 1;
+        });
+      });
+      await page.mouse.move(0, 0);
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    }
+    if (route.name === 'about-us') {
+      if (profile.name === 'desktop') await checkResponsiveHeading(page, '.layout-element-d48ce33 h2', 277.187, 190.781);
+      if (profile.name === 'tablet') await checkResponsiveHeading(page, '.layout-element-d48ce33 h2', 764.328, 144);
+      await checkAboutCounters(page);
+    }
     const footerThemes = await page.evaluate(() => {
       const root = document.documentElement;
       const previous = root.dataset.theme;

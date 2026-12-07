@@ -224,10 +224,17 @@ function homeBannerScroll() {
     scrollTrigger: { trigger: badge.parentElement, start: 'top 25%', end: '30% top', scrub: true },
   });
   gsap.to(button, {
-    x: -300,
+    x: () => {
+      if (innerWidth > 575) return -300;
+      const link = one('a', button);
+      const left = link.getBoundingClientRect().left - Number(gsap.getProperty(button, 'x'));
+      return -Math.max(0, Math.min(300, left - 10));
+    },
     autoAlpha: 0,
     ease: 'none',
-    scrollTrigger: { trigger: button.parentElement, start: 'top 80%', end: '30% top', scrub: true },
+    scrollTrigger: {
+      trigger: button.parentElement, start: 'top 80%', end: '30% top', scrub: true, invalidateOnRefresh: true,
+    },
   });
 
   gsap.matchMedia().add({
