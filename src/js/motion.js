@@ -4,15 +4,46 @@ const { gsap, ScrollTrigger, SplitText, Swiper } = window;
 if (gsap && ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 if (gsap && SplitText) gsap.registerPlugin(SplitText);
 
+const visibleMotion = new Map();
+const motionObserver = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    const activity = visibleMotion.get(target);
+    activity.near = isIntersecting;
+    activity.update();
+  }
+}, { rootMargin: '100px 0px' });
+
+function whileVisible(element, change) {
+  const activity = { near: false, update: () => change(activity.near && !document.hidden && !reduced.matches) };
+  visibleMotion.set(element, activity);
+  motionObserver.observe(element);
+  activity.update();
+}
+
+function updateMotionVisibility() {
+  visibleMotion.forEach(activity => activity.update());
+}
+
+document.addEventListener('visibilitychange', updateMotionVisibility);
+reduced.addEventListener('change', updateMotionVisibility);
+
 export function entrance() {
   const loader = one('#loading-screen');
   function intro() {
     const heading = one('.rts_hero__title');
     const subtitle = one('.hero__sub-title');
     if (reduced.matches || !gsap || !SplitText || !heading) return;
-    const chars = new SplitText(heading, { type: 'chars', aria: 'auto' });
+    const boxes = [heading, subtitle].filter(Boolean).map(element => ({
+      element, previous: element.style.height, height: element.getBoundingClientRect().height,
+    }));
+    boxes.forEach(({ element, height }) => { element.style.height = height + 'px'; });
+    const chars = new SplitText(heading, { type: 'chars', aria: 'auto', smartWrap: true });
     const words = subtitle ? new SplitText(subtitle, { type: 'words' }) : null;
-    const timeline = gsap.timeline({ onComplete: () => { chars.revert(); words?.revert(); } });
+    const timeline = gsap.timeline({ onComplete: () => {
+      chars.revert();
+      words?.revert();
+      boxes.forEach(({ element, previous }) => { element.style.height = previous; });
+    } });
     timeline.from(chars.chars, { duration: 1, x: 70, autoAlpha: 0, stagger: 0.03 });
     if (words) timeline.from(words.words, { duration: 1, x: 50, autoAlpha: 0, stagger: 0.01 }, '<');
   }
@@ -25,12 +56,18 @@ export function entrance() {
   const progress = one('.progress-line', loader);
   const bars = all('.bar', loader);
   const started = performance.now();
+  let displayed = -1;
+  let fontReady = false;
+  document.fonts.ready.then(() => { fontReady = true; });
   function frame(now) {
     const percent = Math.min(100, Math.floor((now - started) / 10));
-    count.textContent = percent + '%';
-    progress.style.transform = `scaleX(${percent / 100})`;
-    for (const bar of bars) bar.style.height = (100 - percent) / 2 + '%';
-    if (percent !== 100) return requestAnimationFrame(frame);
+    if (percent !== displayed) {
+      displayed = percent;
+      count.textContent = percent + '%';
+      progress.style.transform = `scaleX(${percent / 100})`;
+      for (const bar of bars) bar.style.transform = `scaleY(${1 - percent / 100})`;
+    }
+    if (percent !== 100 || (!fontReady && now - started < 1300)) return requestAnimationFrame(frame);
     intro();
     loader.classList.add('site-loader-finished');
     setTimeout(() => loader.remove(), 500);
@@ -56,14 +93,14 @@ export function sliders() {
     const next = one(nextSelector, element) || one(nextSelector, host);
     const prev = one(previousSelector, element) || one(previousSelector, host);
     const view = columns => Math.min(columns, Math.max(1, size - 1));
-    new Swiper(element, {
+    const slider = new Swiper(element, {
       speed: homeBrands ? 1000 : 500,
       watchOverflow: true,
       loop: true,
       observer: true,
       observeParents: true,
       ...(next && prev ? { navigation: { nextEl: next, prevEl: prev, addIcons: false } } : {}),
-      autoplay: reduced.matches ? false : {
+      autoplay: {
         delay: homeBrands ? 1000 : logos ? 2400 : 5000,
         pauseOnMouseEnter: true,
         disableOnInteraction: false,
@@ -82,6 +119,10 @@ export function sliders() {
       } : {},
       a11y: { enabled: true },
     });
+    whileVisible(element, active => {
+      if (active && !slider.autoplay.running) slider.autoplay.start();
+      if (!active && slider.autoplay.running) slider.autoplay.stop();
+    });
   });
 }
 
@@ -92,12 +133,14 @@ function scrollEffects() {
     if (!line) return;
     const right = line.classList.contains('scrollingText-two');
     const fourth = line.classList.contains('scrollingText-four');
-    gsap.to(line, {
+    const marquee = gsap.to(line, {
       x: right ? 1000 : -1000,
       duration: Number(section.dataset.animationDuration) || 50,
       repeat: fourth ? 1 : -1,
       ease: 'none',
+      paused: true,
     });
+    whileVisible(section, active => marquee.paused(!active));
     gsap.to(line, {
       xPercent: fourth ? -5 : 5,
       ease: 'none',
@@ -115,6 +158,7 @@ function scrollEffects() {
       scrollTrigger: {
         trigger: container,
         toggleActions: mobileLead ? 'play none none none' : 'restart none none reset',
+        fastScrollEnd: true,
         ...(first ? {
           start: mobileLead ? 'top 79%' : 'top 90%',
           end: 'top top',
@@ -132,7 +176,7 @@ function scrollEffects() {
       opacity: 0,
       duration: 0.7,
       clearProps: 'transform,opacity',
-      scrollTrigger: { trigger: element, start: 'top 92%', once: true },
+      scrollTrigger: { trigger: element, start: 'top 92%', once: true, fastScrollEnd: true },
     });
   });
   all('.large-video-playing.grow').forEach(video => {
@@ -161,48 +205,65 @@ function counters() {
         const value = Number(target.textContent.trim());
         if (!Number.isFinite(value)) continue;
         const counter = { value: 0 };
-        gsap.to(counter, { value, duration: 1.15, onUpdate: () => { target.textContent = Math.round(counter.value); } });
+        gsap.to(counter, { value, duration: 1.15, onUpdate: () => {
+          const number = String(Math.round(counter.value));
+          if (target.textContent !== number) target.textContent = number;
+        } });
       }
     }
   }, { threshold: 0.2 });
   all('.rs-counter, .skillbar, .radial-progress').forEach(element => observer.observe(element));
-  const videoObserver = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (isIntersecting && !reduced.matches) target.play().catch(() => {});
-      else target.pause();
-    }
-  }, { threshold: 0.08 });
-  all('video').forEach(video => videoObserver.observe(video));
 }
 
 function pointerEffects() {
   if (reduced.matches || !matchMedia('(pointer: fine)').matches) return;
   const cursors = all('.rts-cursor');
+  let pointer;
+  let cursorFrame = 0;
   document.addEventListener('pointermove', event => {
-    cursors.forEach(cursor => {
-      cursor.style.visibility = 'visible';
-      cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+    pointer = event;
+    if (cursorFrame) return;
+    cursorFrame = requestAnimationFrame(() => {
+      cursorFrame = 0;
+      cursors.forEach(cursor => {
+        cursor.style.visibility = 'visible';
+        cursor.style.transform = `translate3d(${pointer.clientX}px, ${pointer.clientY}px, 0)`;
+      });
     });
   }, { passive: true });
   all('.rts-btn-mouse-move').forEach(control => {
     const fill = one(':scope > span', control);
+    let sample;
+    let buttonFrame = 0;
     control.addEventListener('pointermove', event => {
-      const bounds = control.getBoundingClientRect();
-      const x = event.clientX - bounds.left - bounds.width / 2;
-      const y = event.clientY - bounds.top - bounds.height / 2;
-      control.style.transform = `translate(${x * 0.18}px,${y * 0.18}px)`;
-      if (fill) {
-        fill.style.left = event.clientX - bounds.left + 'px';
-        fill.style.top = event.clientY - bounds.top + 'px';
-      }
+      sample = event;
+      if (buttonFrame) return;
+      buttonFrame = requestAnimationFrame(() => {
+        buttonFrame = 0;
+        const bounds = control.getBoundingClientRect();
+        const x = sample.clientX - bounds.left;
+        const y = sample.clientY - bounds.top;
+        control.style.transform = `translate(${(x - bounds.width / 2) * 0.18}px,${(y - bounds.height / 2) * 0.18}px)`;
+        if (fill) {
+          fill.style.left = x + 'px';
+          fill.style.top = y + 'px';
+        }
+      });
     });
-    control.addEventListener('pointerleave', () => { control.style.transform = ''; });
+    control.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(buttonFrame);
+      buttonFrame = 0;
+      control.style.transform = '';
+    });
   });
 }
 
 export function motion() {
   counters();
   pointerEffects();
+  all('.uni-animation-spin').forEach(element => {
+    whileVisible(element, active => element.classList.toggle('site-motion-visible', active));
+  });
   document.fonts.ready.then(() => {
     scrollEffects();
     ScrollTrigger?.refresh();

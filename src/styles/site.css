@@ -3,6 +3,30 @@ html {
   scroll-behavior: smooth;
 }
 
+html.lenis {
+  scroll-behavior: auto;
+}
+
+html[data-site-js] [data-deferred-background] {
+  background-image: none !important;
+}
+
+.large-video-playing video {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+#loading-screen .bar {
+  height: 50%;
+}
+
+#loading-screen .top-bar { transform-origin: top; }
+#loading-screen .down-bar { transform-origin: bottom; }
+
+html[data-site-js] .uni-animation-spin:not(.site-motion-visible) {
+  animation-play-state: paused;
+}
+
 .site-loader-finished {
   opacity: 0;
   pointer-events: none;
@@ -80,7 +104,19 @@ body:has(.site-lightbox[open]) {
   to { opacity: 1; }
 }
 
-.site-back-visible { opacity: 1 !important; visibility: visible !important; }
+#top-to-bottom {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 400ms, visibility 400ms;
+}
+
+#top-to-bottom.site-back-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
 
 #reactheme-header .header-inner.menu-sticky.sticky {
   position: fixed;
@@ -226,4 +262,11 @@ body[data-page="home"] .rtelements-unique-slider .logo-showcase {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .uni-animation-spin, .site-mobile-nav[open] { animation: none !important; }
+  .rts-cursor { visibility: hidden !important; }
+  .premium-gallery-item img,
+  .layout-animation-grow,
+  .rts-btn-mouse-move,
+  #top-to-bottom,
+  .skillbar .skillbar-bar,
+  .radial-progress .bar--animated { transition-duration: 0.01ms !important; }
 }
