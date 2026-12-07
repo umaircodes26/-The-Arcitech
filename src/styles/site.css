@@ -7,8 +7,31 @@ html.lenis {
   scroll-behavior: auto;
 }
 
-html[data-site-js] [data-deferred-background] {
+html[data-site-js] #page [data-deferred-background] {
   background-image: none !important;
+}
+
+.layout-element-e3ff868 {
+  background-color: #0e0e0e;
+}
+
+.quote .split-line-mask {
+  padding-bottom: var(--reveal-line-spacing, 0px);
+}
+
+.layout-element-e3ff868 { --reveal-line-spacing: 14px; }
+#colophon { --reveal-line-spacing: 7px; }
+.layout-element-4470935,
+.layout-element-1430d29 { --reveal-line-spacing: 13px; }
+.layout-element-6628746,
+.layout-element-401e8fe { --reveal-line-spacing: 11px; }
+.layout-element-6ae1c91 { --reveal-line-spacing: 14px; }
+
+@media (max-width: 1024px) {
+  .layout-element-e3ff868 { --reveal-line-spacing: 12px; }
+  .layout-element-6628746 { --reveal-line-spacing: 9px; }
+  .layout-element-401e8fe { --reveal-line-spacing: 0px; }
+  .layout-element-6ae1c91 { --reveal-line-spacing: 15px; }
 }
 
 .large-video-playing video {
@@ -236,10 +259,6 @@ body:is([data-page="home"], [data-page="about-us"], [data-page="services"]) #col
 
 .rtelements-unique-slider .logo-showcase {
   min-height: 150px;
-  align-items: center;
-}
-
-body[data-page="home"] .rtelements-unique-slider .logo-showcase {
   align-items: normal;
 }
 

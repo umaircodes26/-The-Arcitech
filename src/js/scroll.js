@@ -3,9 +3,19 @@ import { reduced } from './dom.js';
 const desktopPointer = matchMedia('(hover: hover) and (pointer: fine)');
 const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
 
+function wheelPulse(progress) {
+  const time = progress * 4;
+  if (time < 1) return time - 1 + Math.exp(-time);
+  return 1 - (1 - Math.exp(-1)) * Math.exp(1 - time);
+}
+
+const pulseEnd = wheelPulse(1);
+
 export function wheelScrolling() {
   let lenis;
   let loading = false;
+  let previousDirection = 0;
+  let previousWheelAt = 0;
   const enabled = () => desktopPointer.matches && !reduced.matches;
 
   async function update() {
@@ -24,14 +34,26 @@ export function wheelScrolling() {
         smoothWheel: true,
         syncTouch: false,
         allowNestedScroll: true,
-        lerp: 0.105,
+        duration: 1,
+        easing: progress => wheelPulse(progress) / pulseEnd,
         stopInertiaOnNavigate: true,
         prevent: element => element.matches?.('dialog, .rts-search-popup, select, textarea, [contenteditable]'),
-        virtualScroll(event) {
-          const magnitude = Math.abs(event.deltaY);
-          if (magnitude > 100 && Math.abs(event.deltaX) < magnitude) {
-            event.deltaY = Math.sign(event.deltaY) * Math.min(260, 100 + (magnitude - 100) * 0.17);
+        virtualScroll(input) {
+          const wheel = input.event;
+          if (!(wheel instanceof WheelEvent) || wheel.ctrlKey || Math.abs(input.deltaY) <= Math.abs(input.deltaX)) return;
+          const direction = Math.sign(input.deltaY);
+          if (previousDirection && direction !== previousDirection) lenis.reset();
+          const discrete = Math.abs(input.deltaY) >= 90 || wheel.deltaMode !== WheelEvent.DOM_DELTA_PIXEL;
+          const now = performance.now();
+          const elapsed = Math.max(1, now - previousWheelAt);
+          if (discrete) {
+            const legacyDelta = Math.abs(wheel.wheelDeltaY || 0);
+            const step = legacyDelta >= 120 ? legacyDelta / 120 * 100 : Math.min(260, Math.abs(input.deltaY) * 100 / 120);
+            const acceleration = direction === previousDirection && elapsed < 50 ? Math.min(4, (1 + 50 / elapsed) / 2) : 1;
+            input.deltaY = direction * step * acceleration;
           }
+          previousWheelAt = now;
+          previousDirection = direction;
         },
       });
       lenis.on('scroll', () => window.ScrollTrigger?.update());
@@ -44,6 +66,8 @@ export function wheelScrolling() {
 
   const stopInertia = () => {
     if (lenis?.isScrolling === 'smooth') lenis.reset();
+    previousDirection = 0;
+    previousWheelAt = 0;
   };
   document.addEventListener('keydown', event => {
     if (scrollKeys.has(event.key) && !event.target.closest('input, textarea, select, [contenteditable]')) stopInertia();

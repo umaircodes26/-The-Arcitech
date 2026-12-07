@@ -72,6 +72,37 @@ async function settle(page) {
   await page.waitForTimeout(650);
 }
 
+async function checkServicesCallout(page, profile) {
+  const panel = page.locator('.layout-element-e3ff868');
+  await panel.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const panel = document.querySelector('.layout-element-e3ff868');
+    const lines = [...panel.querySelectorAll('.split-line')];
+    return getComputedStyle(panel).backgroundImage.includes('/01-6-')
+      && lines.every(line => new DOMMatrixReadOnly(getComputedStyle(line).transform).m42 === 0);
+  });
+  const measured = await panel.evaluate(element => {
+    const heading = element.querySelector('h2');
+    const button = element.querySelector('a');
+    return {
+      width: Math.round(element.getBoundingClientRect().width),
+      height: Math.round(element.getBoundingClientRect().height),
+      heading: heading.textContent.trim().replace(/\s+/g, ' '),
+      italic: getComputedStyle(heading).fontStyle,
+      button: button.textContent.trim(),
+      href: new URL(button.href).pathname,
+    };
+  });
+  const dimensions = { desktop: [1290, 291], tablet: [728, 321], mobile: [350, 232] };
+  assert.deepEqual([measured.width, measured.height], dimensions[profile.name], 'Services callout size');
+  assert.equal(measured.heading, 'GOT A PROJECT IN MIND?');
+  assert.equal(measured.italic, 'italic');
+  assert.match(measured.button, /^LET['’]S TALK$/i);
+  assert.equal(measured.href, basePath + '/contact/');
+  await panel.screenshot({ path: join(artifacts, 'services-callout-' + profile.name + '.png') });
+  return measured;
+}
+
 async function capture(route, profile) {
   const name = label(route, profile);
   const page = await browser.newPage(pageOptions(profile));
@@ -94,6 +125,8 @@ async function capture(route, profile) {
     const initial = route.name === 'home' && reference
       ? await page.screenshot({ animations: 'allow' })
       : null;
+    const callout = route.name === 'services' ? await checkServicesCallout(page, profile) : undefined;
+    if (callout) await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     for (let step = 1; step <= 35; step++) {
       const done = await page.evaluate(step => {
         scrollTo({ top: step * innerHeight * 0.78, behavior: 'instant' });
@@ -133,7 +166,7 @@ async function capture(route, profile) {
     });
     const png = Buffer.from(data, 'base64');
     await writeFile(join(artifacts, name + '.png'), png);
-    const entry = { name, url: route.path, viewport: profile, measurements, pageErrors, broken };
+    const entry = { name, url: route.path, viewport: profile, measurements, callout, pageErrors, broken };
     if (reference) {
       const referenceName = label({ ...route, name: shortNames[route.name] || route.name }, profile);
       const filename = referenceName + '-reference.png';

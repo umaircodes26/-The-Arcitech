@@ -1153,5 +1153,25 @@
     "source": "https://thearcitech.com/wp-content/uploads/elementor/google-fonts/fonts/poppins-pxibyp8kv8jhgfvrlbt5z1xlfq.woff2",
     "local": "/assets/fonts/poppins-pxibyp8kv8jhgfvrlbt5z1xlfq-9421083ecf.woff2",
     "required": false
+  },
+  {
+    "source": "https://thearcitech.com/wp-content/uploads/2023/10/01-6.jpg",
+    "local": "/assets/images/01-6-bb99fb792e.jpg",
+    "required": true
+  },
+  {
+    "source": "https://thearcitech.com/wp-content/uploads/2023/10/01-6-768x205.jpg",
+    "local": "/assets/images/01-6-768x205-c402919da6.jpg",
+    "required": true
+  },
+  {
+    "source": "https://thearcitech.com/wp-content/uploads/2023/10/line-1-4-768x903.png",
+    "local": "/assets/images/line-1-4-768x903-7a9942d873.png",
+    "required": true
+  },
+  {
+    "source": "https://thearcitech.com/wp-content/uploads/2023/11/11-3-768x280.jpg",
+    "local": "/assets/images/11-3-768x280-76657ca2a8.jpg",
+    "required": true
   }
 ]

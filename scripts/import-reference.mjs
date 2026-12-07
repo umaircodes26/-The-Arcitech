@@ -54,7 +54,8 @@ function asset(input, base = origin, required = false) {
 function cssUrls(css, base, required = false) {
   return css.replace(urlPattern, (match, double, single, unquoted) => {
     const value = double ?? single ?? unquoted;
-    const local = asset(value, base, required);
+    const original = /^data:image\/svg\+xml,.*?#\}(https?:\/\/.+)$/i.exec(value)?.[1] || value;
+    const local = asset(original, base, required);
     return local === value ? match : `url("${local}")`;
   });
 }

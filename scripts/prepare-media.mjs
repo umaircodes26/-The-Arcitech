@@ -39,7 +39,7 @@ export async function prepareMedia($, page) {
     image.attr({ width: rotated ? size.height : size.width, height: rotated ? size.width : size.height });
   }));
 
-  $('.layout-element-9635ea7, .layout-element-86ff91a, .layout-element-6628746, .layout-element-5dde577, .layout-element-9e017df, .layout-element-03fc695')
+  $('.layout-element-9635ea7, .layout-element-86ff91a, .layout-element-6628746, .layout-element-5dde577, .layout-element-9e017df, .layout-element-03fc695, .layout-element-e3ff868')
     .attr('data-deferred-background', '');
 
   $('.large-video-playing video').each((_, element) => {

@@ -109,19 +109,23 @@ async function check(profile, reducedMotion = 'no-preference') {
         const start = performance.now();
         const sample = time => {
           wheelTrace.push([Math.round(time - start), scrollY]);
-          if (time - start < 850) requestAnimationFrame(sample);
+          if (time - start < 1200) requestAnimationFrame(sample);
         };
         requestAnimationFrame(sample);
       });
       await page.mouse.wheel(0, 120);
-      await page.waitForTimeout(880);
+      await page.waitForTimeout(1240);
       const samples = await page.evaluate(() => wheelTrace);
       assert.ok(new Set(samples.map(([, y]) => y)).size >= 5, 'Wheel motion should span multiple frames');
-      assert.ok(samples.at(-1)[1] >= 90 && samples.at(-1)[1] <= 125);
+      const distance = samples.at(-1)[1];
+      const timeTo95 = samples.find(([, y]) => y >= distance * 0.95)[0];
+      assert.ok(distance >= 95 && distance <= 109, `Single wheel distance was ${distance}px`);
+      assert.ok(timeTo95 >= 650 && timeTo95 <= 1000, `Wheel took ${timeTo95}ms to reach 95%`);
       for (let turn = 0; turn < 4; turn++) await page.mouse.wheel(0, 410);
       await page.waitForFunction(() => scrollY > 420);
+      const beforeReverse = await page.evaluate(() => scrollY);
       for (let turn = 0; turn < 4; turn++) await page.mouse.wheel(0, -410);
-      await page.waitForFunction(() => scrollY < 240);
+      await page.waitForFunction(position => scrollY < position - 120, beforeReverse);
       await page.keyboard.press('End');
       await page.waitForFunction(() => document.documentElement.scrollHeight - innerHeight - scrollY < 30);
       await page.waitForTimeout(200);
@@ -129,13 +133,16 @@ async function check(profile, reducedMotion = 'no-preference') {
       await page.waitForFunction(() => scrollY < 2);
       sequence.push('paced wheel', 'fast wheel', 'reverse wheel', 'keyboard End and Home');
       initial.wheelTrace = samples;
+      initial.wheelDistance = distance;
+      initial.wheelTimeTo95 = timeTo95;
     }
 
     const reveal = page.locator('.layout-element-401e8fe .rts-text-anim').first();
     await reveal.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => {
       const element = document.querySelector('.layout-element-401e8fe .rts-text-anim');
-      return element && Number(getComputedStyle(element).opacity) > 0.99;
+      return element && [element, ...element.querySelectorAll('p > [style]')]
+        .every(line => Number(getComputedStyle(line).opacity) > 0.99);
     });
     sequence.push('reveal after a quick jump');
     await page.locator('.large-video-playing video').scrollIntoViewIfNeeded();

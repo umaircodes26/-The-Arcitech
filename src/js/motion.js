@@ -80,10 +80,11 @@ export function sliders() {
   all('.swiper').forEach(element => {
     const wrapper = one(':scope > .swiper-wrapper', element);
     if (!wrapper || wrapper.children.length < 2 || !element.getClientRects().length) return;
-    const size = wrapper.children.length;
     const logos = wrapper.classList.contains('logo-showcase');
-    const homeBrands = logos && document.body.dataset.page === 'home';
-    if (homeBrands) {
+    const reverseBrands = element.classList.contains('rt_slider-27817');
+    const themeTestimonial = element.classList.contains('mySwiper-testimonials-mighty');
+    const manualTestimonial = element.classList.contains('mySwiper-testimonails-about-s');
+    if (logos) {
       // Swiper's centered loop needs more than six slides at the widest breakpoints.
       for (const logo of [...wrapper.children]) wrapper.append(logo.cloneNode(true));
     }
@@ -92,42 +93,100 @@ export function sliders() {
     const previousSelector = '.swiper-button-prev, .layout-swiper-button-prev';
     const next = one(nextSelector, element) || one(nextSelector, host);
     const prev = one(previousSelector, element) || one(previousSelector, host);
-    const view = columns => Math.min(columns, Math.max(1, size - 1));
     const slider = new Swiper(element, {
-      speed: homeBrands ? 1000 : 500,
+      speed: logos ? 1000 : (themeTestimonial || manualTestimonial) ? 300 : 500,
       watchOverflow: true,
       loop: true,
       observer: true,
       observeParents: true,
       ...(next && prev ? { navigation: { nextEl: next, prevEl: prev, addIcons: false } } : {}),
-      autoplay: {
-        delay: homeBrands ? 1000 : logos ? 2400 : 5000,
+      autoplay: manualTestimonial ? false : {
+        delay: logos ? 1000 : themeTestimonial ? 3000 : 5000,
+        reverseDirection: reverseBrands,
         pauseOnMouseEnter: true,
         disableOnInteraction: false,
       },
-      slidesPerView: logos && !homeBrands ? view(2) : 1,
-      centeredSlides: homeBrands,
-      spaceBetween: homeBrands ? 30 : 0,
-      breakpoints: homeBrands ? {
-        575: { slidesPerView: 2 },
-        767: { slidesPerView: 3 },
-        991: { slidesPerView: 6 },
+      slidesPerView: 1,
+      centeredSlides: logos && !reverseBrands,
+      spaceBetween: logos || manualTestimonial ? 30 : 0,
+      breakpoints: logos ? {
+        575: { slidesPerView: reverseBrands ? 1 : 2 },
+        767: { slidesPerView: reverseBrands ? 2 : 3 },
+        991: { slidesPerView: reverseBrands ? 5 : 6 },
         1399: { slidesPerView: 5 },
-      } : logos ? {
-        768: { slidesPerView: view(4) },
-        1025: { slidesPerView: view(5) },
       } : {},
       a11y: { enabled: true },
     });
-    whileVisible(element, active => {
+    if (!manualTestimonial) whileVisible(element, active => {
       if (active && !slider.autoplay.running) slider.autoplay.start();
       if (!active && slider.autoplay.running) slider.autoplay.stop();
     });
   });
 }
 
+function lineReveals() {
+  if (!SplitText) return;
+  gsap.matchMedia().add('(min-width: 551px) and (prefers-reduced-motion: no-preference)', () => {
+    const splits = all('#content .quote, #content .quote-2, #colophon .quote').map(heading => {
+      const alternate = heading.classList.contains('quote-2');
+      return SplitText.create(heading, {
+        type: alternate ? 'lines' : 'lines,words,chars',
+        linesClass: 'split-line',
+        mask: 'lines',
+        autoSplit: true,
+        onSplit(split) {
+          return gsap.from(split.lines, {
+            yPercent: 100,
+            ...(alternate ? { autoAlpha: 0 } : {}),
+            duration: 0.6,
+            ease: 'circ.out',
+            stagger: 0.2,
+            scrollTrigger: {
+              trigger: heading,
+              toggleActions: 'restart pause resume reverse',
+              start: alternate ? '50% 60%' : 'bottom 100%',
+              fastScrollEnd: true,
+            },
+          });
+        },
+      });
+    });
+    return () => splits.forEach(split => split.revert());
+  });
+}
+
+function paragraphReveals() {
+  if (!SplitText) return;
+  const paragraphs = new Set(all('#content .rts-text-anim').flatMap(element => {
+    const children = all('p', element);
+    return children.length ? children : element.textContent.trim() ? [element] : [];
+  }));
+  paragraphs.forEach(paragraph => {
+    SplitText.create(paragraph, {
+      type: 'lines',
+      autoSplit: true,
+      onSplit(split) {
+        return gsap.from(split.lines, {
+          opacity: 0,
+          duration: 1,
+          stagger: 0.1,
+          scrollTrigger: {
+            trigger: paragraph,
+            start: 'top 90%',
+            end: 'bottom top',
+            toggleActions: 'restart pause resume reverse',
+            fastScrollEnd: true,
+          },
+        });
+      },
+    });
+  });
+}
+
 function scrollEffects() {
   if (!gsap || !ScrollTrigger || reduced.matches) return;
+  lineReveals();
+  paragraphReveals();
   all('.scrolltext-wrapper').forEach(section => {
     const line = one('.scrollingText, .scrollingText-two, .scrollingText-four', section);
     if (!line) return;
@@ -169,7 +228,7 @@ function scrollEffects() {
     reveal.from(container, { xPercent: 100 * direction, duration: 1.5, ease: 'power2.out' });
     reveal.from(image, { xPercent: -100 * direction, scale: 1.3, duration: 1.5, ease: 'power2.out' }, '<');
   });
-  all('.rts-slide-up-gsap, #content .rts-text-anim, .counter__anim').forEach(element => {
+  all('.rts-slide-up-gsap, .counter__anim').forEach(element => {
     if (!element.getClientRects().length) return;
     gsap.from(element, {
       y: element.classList.contains('counter__anim') ? -55 : 22,
