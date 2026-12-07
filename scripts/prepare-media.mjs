@@ -15,8 +15,8 @@ export async function prepareMedia($, page) {
   if (page.name === 'home') {
     $('.layout-element-561c2c0 img, .layout-element-0773f90 img').each((_, image) => eager.add(image));
   }
-  if (page.name === 'portfolio' || page.name.startsWith('services--')) {
-    $('#content img').slice(0, 3).each((_, image) => eager.add(image));
+  if (page.name === 'about-us' || page.name === 'portfolio' || page.name.startsWith('services--')) {
+    $('#content img').first().each((_, image) => eager.add(image));
   }
 
   await Promise.all($('img').toArray().map(async element => {
@@ -32,14 +32,19 @@ export async function prepareMedia($, page) {
     if (critical && image.closest('header, .layout-element-561c2c0').length) {
       image.attr('fetchpriority', 'high');
     }
-    if (image.attr('width') || image.attr('height')) return;
+    const width = Number(image.attr('width'));
+    const height = Number(image.attr('height'));
+    if (width && height) return;
     const size = await intrinsicSize(source);
     if (!size?.width || !size?.height) return;
     const rotated = size.orientation >= 5 && size.orientation <= 8;
-    image.attr({ width: rotated ? size.height : size.width, height: rotated ? size.width : size.height });
+    const naturalWidth = rotated ? size.height : size.width;
+    const naturalHeight = rotated ? size.width : size.height;
+    if (!width) image.attr('width', String(height ? Math.round(height * naturalWidth / naturalHeight) : naturalWidth));
+    if (!height) image.attr('height', String(width ? Math.round(width * naturalHeight / naturalWidth) : naturalHeight));
   }));
 
-  $('.layout-element-9635ea7, .layout-element-86ff91a, .layout-element-6628746, .layout-element-5dde577, .layout-element-9e017df, .layout-element-03fc695, .layout-element-e3ff868')
+  $('.layout-element-9635ea7, .layout-element-86ff91a, .layout-element-6628746, .layout-element-5dde577, .layout-element-e3ff868')
     .attr('data-deferred-background', '');
 
   $('.large-video-playing video').each((_, element) => {

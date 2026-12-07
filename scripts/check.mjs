@@ -113,6 +113,35 @@ async function checkServicesCallout(page, profile) {
   return measured;
 }
 
+async function checkAboutCounters(page) {
+  const cards = page.locator('.single-progress-circle');
+  assert.equal(await cards.count(), 4);
+  const first = cards.first();
+  assert.equal(await first.evaluate(card => new DOMMatrixReadOnly(getComputedStyle(card).transform).m42), -100);
+  await first.evaluate(card => scrollTo({
+    top: scrollY + card.parentElement.getBoundingClientRect().top - innerHeight * 0.38,
+    behavior: 'instant',
+  }));
+  const counting = () => {
+    const card = document.querySelector('.single-progress-circle');
+    const number = card.querySelector('.countervalue').textContent;
+    return /^\d+%$/.test(number) && parseInt(number, 10) > 0 && parseInt(number, 10) < 75;
+  };
+  await page.waitForFunction(counting);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(counting);
+  await settle(page);
+  await page.waitForFunction(() => {
+    const card = document.querySelector('.single-progress-circle');
+    const ring = card.querySelector('.bar--animated');
+    const offset = 2 * Math.PI * Number(ring.getAttribute('r')) * 0.25;
+    return card.querySelector('.countervalue').textContent === '75%'
+      && Math.abs(parseFloat(getComputedStyle(ring).strokeDashoffset) - offset) < 0.3
+      && Number(getComputedStyle(card).opacity) > 0.99;
+  });
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+}
+
 async function capture(route, profile) {
   const name = label(route, profile);
   const page = await browser.newPage(pageOptions(profile));
@@ -127,6 +156,35 @@ async function capture(route, profile) {
     const response = await page.goto(root + route.path, { waitUntil: 'domcontentloaded' });
     assert.equal(response.status(), 200, route.path);
     await settle(page);
+    if (route.name === 'about-us') await checkAboutCounters(page);
+    const footerThemes = await page.evaluate(() => {
+      const root = document.documentElement;
+      const previous = root.dataset.theme;
+      const panels = [...document.querySelectorAll('#colophon .line_shape_hide')];
+      const divider = document.querySelector('#colophon .layout-element-2200450 .layout-widget-container');
+      const result = ['light', 'dark'].map(theme => {
+        root.dataset.theme = theme;
+        const style = getComputedStyle(divider);
+        return { backgrounds: panels.map(panel => getComputedStyle(panel).backgroundImage), divider: style.borderTopWidth };
+      });
+      root.dataset.theme = previous;
+      return result;
+    });
+    for (const footer of footerThemes) {
+      assert.deepEqual(footer.backgrounds, ['none', 'none']);
+      assert.equal(footer.divider, '1px');
+    }
+    if (route.name.startsWith('services--')) {
+      const lowerImages = await page.locator('#content img').evaluateAll(images => images.slice(1).map(image => image.loading));
+      assert.ok(lowerImages.length > 0 && lowerImages.every(loading => loading === 'lazy'));
+    }
+    const upcomingHeading = page.locator('#content :is(h2, h3, h4, h5, h6)[style*="opacity: 0"]').first();
+    if (await upcomingHeading.count()) {
+      const heading = await upcomingHeading.elementHandle();
+      await heading.scrollIntoViewIfNeeded();
+      await page.waitForFunction(element => Number(getComputedStyle(element).opacity) > 0.95, heading);
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    }
     if (route.name === 'home' && reference) {
       await page.waitForFunction(() => !document.querySelector('.rts_hero__title [style*="inline-block"]'), null, {
         timeout: 6500,
@@ -176,7 +234,7 @@ async function capture(route, profile) {
     });
     const png = Buffer.from(data, 'base64');
     await writeFile(join(artifacts, name + '.png'), png);
-    const entry = { name, url: route.path, viewport: profile, measurements, callout, pageErrors, broken };
+    const entry = { name, url: route.path, viewport: profile, measurements, callout, footerThemes, pageErrors, broken };
     if (reference) {
       const referenceName = label({ ...route, name: shortNames[route.name] || route.name }, profile);
       const filename = referenceName + '-reference.png';

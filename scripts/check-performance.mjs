@@ -95,14 +95,13 @@ async function check(profile, reducedMotion = 'no-preference') {
     if (profile.touch) {
       await swipe(page, profile);
       await page.waitForFunction(() => scrollY > 150);
-      assert.equal(await page.locator('html.lenis').count(), 0);
+      assert.equal(await page.locator('html.site-wheel-scroll').count(), 0);
       sequence.push('native touch swipe');
     } else if (reducedMotion === 'reduce') {
-      assert.equal(await page.locator('html.lenis').count(), 0);
-      assert.equal(initialRequests.some(request => request.url.endsWith('/lenis.js')), false);
+      assert.equal(await page.locator('html.site-wheel-scroll').count(), 0);
       sequence.push('native reduced-motion scrolling');
     } else {
-      await page.locator('html.lenis').waitFor();
+      await page.locator('html.site-wheel-scroll').waitFor();
       await page.mouse.move(viewport.width / 2, viewport.height / 2);
       await page.evaluate(() => {
         window.wheelTrace = [];
@@ -121,10 +120,10 @@ async function check(profile, reducedMotion = 'no-preference') {
       const timeTo95 = samples.find(([, y]) => y >= distance * 0.95)[0];
       assert.ok(distance >= 95 && distance <= 109, `Single wheel distance was ${distance}px`);
       assert.ok(timeTo95 >= 650 && timeTo95 <= 1000, `Wheel took ${timeTo95}ms to reach 95%`);
-      for (let turn = 0; turn < 4; turn++) await page.mouse.wheel(0, 410);
-      await page.waitForFunction(() => scrollY > 420);
+      for (let turn = 0; turn < 5; turn++) await page.mouse.wheel(0, 120);
+      await page.waitForFunction(() => scrollY > 380);
       const beforeReverse = await page.evaluate(() => scrollY);
-      for (let turn = 0; turn < 4; turn++) await page.mouse.wheel(0, -410);
+      for (let turn = 0; turn < 5; turn++) await page.mouse.wheel(0, -120);
       await page.waitForFunction(position => scrollY < position - 120, beforeReverse);
       await page.keyboard.press('End');
       await page.waitForFunction(() => document.documentElement.scrollHeight - innerHeight - scrollY < 30);

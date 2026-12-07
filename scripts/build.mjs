@@ -145,7 +145,6 @@ await Promise.all([
   cp('node_modules/gsap/dist/ScrollTrigger.min.js', `${destination}/assets/js/ScrollTrigger.min.js`),
   cp('node_modules/gsap/dist/SplitText.min.js', `${destination}/assets/js/SplitText.min.js`),
   cp('node_modules/swiper/swiper-bundle.min.js', `${destination}/assets/js/swiper-bundle.min.js`),
-  cp('node_modules/lenis/dist/lenis.mjs', `${destination}/assets/js/lenis.js`),
 ]);
 
 for (const page of pages) {

@@ -3,7 +3,7 @@ html {
   scroll-behavior: smooth;
 }
 
-html.lenis {
+html.site-wheel-scroll {
   scroll-behavior: auto;
 }
 
@@ -25,6 +25,10 @@ html[data-site-js] #page [data-deferred-background] {
 
 .layout-element-e3ff868 { --reveal-line-spacing: 14px; }
 #colophon { --reveal-line-spacing: 7px; }
+
+#colophon .layout-element:is(.layout-element-9e017df, .layout-element-03fc695) {
+  background-image: none !important;
+}
 .layout-element-4470935,
 .layout-element-1430d29 { --reveal-line-spacing: 13px; }
 .layout-element-6628746,
@@ -254,7 +258,6 @@ body[data-page="search"] #reactheme-header .header-inner:not(.sticky) {
 }
 
 .skillbar .skillbar-bar { transition: width 1.1s ease; }
-.radial-progress .bar--animated { transition: stroke-dashoffset 1.1s ease; }
 .rs-logo-grid .rt-grid-figure:last-child { border: 0 !important; }
 
 body:is([data-page="home"], [data-page="about-us"], [data-page="services"]) #colophon .metform-form-content {

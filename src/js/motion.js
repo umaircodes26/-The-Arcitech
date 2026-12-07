@@ -131,12 +131,14 @@ function lineReveals() {
       .filter(element => !element.querySelector('h1, h2, h3, h4, h5, h6'));
     const splits = titles.map(heading => {
       const alternate = heading.classList.contains('quote-2');
+      const initiallyVisible = heading.getBoundingClientRect().top < innerHeight;
       return SplitText.create(heading, {
         type: alternate ? 'lines' : 'lines,words,chars',
         linesClass: 'split-line',
         mask: 'lines',
         autoSplit: true,
         onSplit(split) {
+            if (initiallyVisible) return;
           return gsap.from(split.lines, {
             yPercent: 100,
             ...(alternate ? { autoAlpha: 0 } : {}),
@@ -154,6 +156,30 @@ function lineReveals() {
       });
     });
     return () => splits.forEach(split => split.revert());
+  });
+}
+
+function headingReveals() {
+  gsap.matchMedia().add({
+    desktop: '(min-width: 551px)',
+    mobile: '(max-width: 550px)',
+    motion: '(prefers-reduced-motion: no-preference)',
+  }, ({ conditions }) => {
+    if (!conditions.motion) return;
+    all(':is(#content, .reactheme-breadcrumbs, #colophon) :is(h1, h2, h3, h4, h5, h6)').forEach(heading => {
+      if (heading.closest('.rts_hero__title, .rts-slide-up-gsap')
+        || (conditions.desktop && SplitText && heading.matches('.quote, .quote-2'))
+        || !heading.getClientRects().length || heading.getBoundingClientRect().top < innerHeight) return;
+
+      gsap.from(heading, {
+        y: 18,
+        opacity: 0,
+        duration: 0.6,
+        ease: 'circ.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: heading, start: 'top 105%', once: true, fastScrollEnd: true },
+      });
+    });
   });
 }
 
@@ -188,6 +214,7 @@ function paragraphReveals() {
 function scrollEffects() {
   if (!gsap || !ScrollTrigger || reduced.matches) return;
   lineReveals();
+  headingReveals();
   paragraphReveals();
   all('.scrolltext-wrapper').forEach(section => {
     const line = one('.scrollingText, .scrollingText-two, .scrollingText-four', section);
@@ -230,10 +257,10 @@ function scrollEffects() {
     reveal.from(container, { xPercent: 100 * direction, duration: 1.5, ease: 'power2.out' });
     reveal.from(image, { xPercent: -100 * direction, scale: 1.3, duration: 1.5, ease: 'power2.out' }, '<');
   });
-  all('.rts-slide-up-gsap, .counter__anim').forEach(element => {
+  all('.rts-slide-up-gsap').forEach(element => {
     if (!element.getClientRects().length) return;
     gsap.from(element, {
-      y: element.classList.contains('counter__anim') ? -55 : 22,
+      y: 22,
       opacity: 0,
       duration: 0.7,
       clearProps: 'transform,opacity',
@@ -248,17 +275,109 @@ function scrollEffects() {
   });
 }
 
+function radialCounters() {
+  const cards = all('.rts_jump_counter__animation .counter__anim');
+  if (!cards.length) return;
+
+  if (gsap && ScrollTrigger) {
+    gsap.matchMedia().add({
+      desktop: '(min-width: 1023px)',
+      compact: '(max-width: 1022px)',
+      motion: '(prefers-reduced-motion: no-preference)',
+    }, ({ conditions }) => {
+      if (!conditions.motion) return;
+      gsap.set(cards, { y: -100, opacity: 0 });
+      const reveal = {
+        y: 0,
+        opacity: 1,
+        duration: 1.5,
+        ease: 'bounce.out',
+      };
+      if (conditions.desktop) {
+        gsap.to(cards, {
+          ...reveal,
+          stagger: 0.3,
+          scrollTrigger: { trigger: cards[0].parentElement, start: 'top center+=300', once: true },
+        });
+      } else {
+        cards.forEach(card => gsap.to(card, {
+          ...reveal,
+          scrollTrigger: { trigger: card, start: 'top center+=200', once: true },
+        }));
+      }
+    });
+  }
+
+  const swing = time => (1 - Math.cos(Math.PI * time)) / 2;
+  const rings = cards.map(card => {
+    const svg = one('.radial-progress', card);
+    const circle = one('.bar--animated', svg);
+    const value = Number(svg.dataset.countervalue);
+    const circumference = 2 * Math.PI * Number(circle.getAttribute('r'));
+    return { svg, circle, end: circumference * (1 - value / 100), pending: 0 };
+  });
+
+  function animateRing(ring) {
+    const offset = { value: parseFloat(getComputedStyle(ring.circle).strokeDashoffset) };
+    gsap.to(offset, {
+      value: ring.end,
+      duration: 2.8,
+      ease: swing,
+      onUpdate: () => { ring.circle.style.strokeDashoffset = offset.value + 'px'; },
+      onComplete: () => {
+        if (--ring.pending) animateRing(ring);
+      },
+    });
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      animateValue(target);
+      for (const ring of rings) {
+        const bounds = ring.svg.getBoundingClientRect();
+        if (bounds.bottom <= 0 || bounds.top >= innerHeight) continue;
+        if (!gsap || reduced.matches) ring.circle.style.strokeDashoffset = ring.end + 'px';
+        else if (++ring.pending === 1) animateRing(ring);
+      }
+    }
+  });
+
+  function animateValue(label) {
+    const value = Number(label.closest('.radial-progress').dataset.countervalue);
+    const update = progress => {
+      const number = Math.ceil(value * progress) + '%';
+      if (label.textContent !== number) label.textContent = number;
+    };
+    if (!gsap || reduced.matches) {
+      update(1);
+      return;
+    }
+    const count = { progress: 0 };
+    update(0);
+    gsap.to(count, {
+      progress: 1,
+      duration: 2.8,
+      ease: swing,
+      onUpdate: () => update(count.progress),
+    });
+  }
+
+  cards.forEach(card => {
+    const label = one('.countervalue', card);
+    if (reduced.matches) animateValue(label);
+    else observer.observe(label);
+  });
+  if (reduced.matches) rings.forEach(ring => { ring.circle.style.strokeDashoffset = ring.end + 'px'; });
+}
+
 function counters() {
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(target);
-      const animated = one('.bar--animated', target);
-      if (animated) {
-        const circumference = 2 * Math.PI * Number(animated.getAttribute('r'));
-        animated.style.strokeDasharray = String(circumference);
-        animated.style.strokeDashoffset = String(circumference * (1 - Number(target.dataset.countervalue) / 100));
-      } else if (target.classList.contains('skillbar')) {
+      if (target.classList.contains('skillbar')) {
         const value = target.dataset.percent;
         one('.skillbar-bar', target).style.width = value + '%';
         one('.skill-bar-percent', target).textContent = value + '%';
@@ -273,7 +392,7 @@ function counters() {
       }
     }
   }, { threshold: 0.2 });
-  all('.rs-counter, .skillbar, .radial-progress').forEach(element => observer.observe(element));
+  all('.rs-counter, .skillbar').forEach(element => observer.observe(element));
 }
 
 function pointerEffects() {
@@ -327,6 +446,7 @@ export function motion() {
   });
   document.fonts.ready.then(() => {
     scrollEffects();
+    radialCounters();
     ScrollTrigger?.refresh();
   });
 }
