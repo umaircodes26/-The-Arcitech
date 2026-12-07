@@ -100,6 +100,16 @@ async function checkServicesCallout(page, profile) {
   assert.match(measured.button, /^LET['’]S TALK$/i);
   assert.equal(measured.href, basePath + '/contact/');
   await panel.screenshot({ path: join(artifacts, 'services-callout-' + profile.name + '.png') });
+  if (profile.name === 'desktop') {
+    const button = panel.getByRole('link', { name: /^LET['’]S TALK$/i });
+    await button.hover();
+    await page.waitForFunction(() => {
+      const button = document.querySelector('.layout-element-e3ff868 a');
+      const { color, backgroundColor } = getComputedStyle(button);
+      return color === 'rgb(20, 20, 20)' && backgroundColor === 'rgb(255, 255, 255)';
+    });
+    await page.mouse.move(0, 0);
+  }
   return measured;
 }
 

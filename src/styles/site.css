@@ -15,6 +15,10 @@ html[data-site-js] #page [data-deferred-background] {
   background-color: #0e0e0e;
 }
 
+.layout-element-e3ff868 .rts-btn.btn-white:hover {
+  color: #141414 !important;
+}
+
 .quote .split-line-mask {
   padding-bottom: var(--reveal-line-spacing, 0px);
 }
