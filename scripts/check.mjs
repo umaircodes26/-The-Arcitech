@@ -142,6 +142,61 @@ async function checkAboutCounters(page) {
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
 }
 
+async function checkHomeScrollEffects(page) {
+  const effects = await page.evaluate(() => {
+    const badge = document.querySelector('.scroll-down-circle-3');
+    const button = document.querySelector('.scroll-down-circle-4');
+    const link = button.querySelector('a');
+    const shape = document.querySelector('.shape-image');
+    const triggers = window.ScrollTrigger.getAll();
+    const range = target => {
+      const trigger = triggers.find(entry => entry.vars.scrub === true && entry.animation.targets?.().includes(target));
+      return { start: trigger.start, end: trigger.end };
+    };
+    return {
+      badge: range(badge), button: range(button), shapeY: shape.getBoundingClientRect().top,
+      buttonInset: link.getBoundingClientRect().left - button.getBoundingClientRect().left,
+    };
+  });
+  assert.ok(Math.abs(effects.buttonInset - (page.viewportSize().width < 576 ? 45 : 5)) < 0.5);
+  await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.scroll-down-circle-4')).opacity) > 0.99);
+  const positions = [210, Math.round((effects.badge.start + effects.badge.end) / 2), 820, 0];
+  for (const top of positions) {
+    await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), top);
+    await page.waitForFunction(({ effects, top }) => {
+      const read = selector => {
+        const style = getComputedStyle(document.querySelector(selector));
+        return { matrix: new DOMMatrixReadOnly(style.transform), opacity: Number(style.opacity) };
+      };
+      const progress = ({ start, end }) => Math.max(0, Math.min(1, (top - start) / (end - start)));
+      const badge = read('.scroll-down-circle-3');
+      const button = read('.scroll-down-circle-4');
+      const shape = document.querySelector('.shape-image').getBoundingClientRect();
+      return Math.abs(badge.matrix.m42 + 300 * progress(effects.badge)) < 0.5
+        && Math.abs(badge.opacity - (1 - progress(effects.badge))) < 0.01
+        && Math.abs(button.matrix.m41 + 300 * progress(effects.button)) < 0.5
+        && Math.abs(button.opacity - (1 - progress(effects.button))) < 0.01
+        && Math.abs(shape.top + top - effects.shapeY) < 0.5;
+    }, { effects, top });
+  }
+  const backgroundImages = await page.evaluate(() => {
+    const root = document.documentElement;
+    const previous = root.dataset.theme;
+    const sections = [...document.querySelectorAll('#content .layout-39 > .e-parent')];
+    const result = ['light', 'dark'].map(theme => {
+      root.dataset.theme = theme;
+      return sections.map(section => getComputedStyle(section).backgroundImage);
+    });
+    root.dataset.theme = previous;
+    return result;
+  });
+  for (const theme of backgroundImages) {
+    assert.ok(theme[0].startsWith('linear-gradient('), 'Hero retains its horizontal texture');
+    assert.ok(theme.every(image => !/line-1-4|bg-shape-4/.test(image)), 'Homepage vertical backgrounds');
+  }
+  return effects;
+}
+
 async function capture(route, profile) {
   const name = label(route, profile);
   const page = await browser.newPage(pageOptions(profile));
@@ -156,6 +211,7 @@ async function capture(route, profile) {
     const response = await page.goto(root + route.path, { waitUntil: 'domcontentloaded' });
     assert.equal(response.status(), 200, route.path);
     await settle(page);
+    const homeEffects = route.name === 'home' ? await checkHomeScrollEffects(page) : undefined;
     if (route.name === 'about-us') await checkAboutCounters(page);
     const footerThemes = await page.evaluate(() => {
       const root = document.documentElement;
@@ -234,7 +290,7 @@ async function capture(route, profile) {
     });
     const png = Buffer.from(data, 'base64');
     await writeFile(join(artifacts, name + '.png'), png);
-    const entry = { name, url: route.path, viewport: profile, measurements, callout, footerThemes, pageErrors, broken };
+    const entry = { name, url: route.path, viewport: profile, measurements, callout, homeEffects, footerThemes, pageErrors, broken };
     if (reference) {
       const referenceName = label({ ...route, name: shortNames[route.name] || route.name }, profile);
       const filename = referenceName + '-reference.png';

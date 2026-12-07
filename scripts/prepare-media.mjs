@@ -44,7 +44,7 @@ export async function prepareMedia($, page) {
     if (!height) image.attr('height', String(width ? Math.round(width * naturalHeight / naturalWidth) : naturalHeight));
   }));
 
-  $('.layout-element-9635ea7, .layout-element-86ff91a, .layout-element-6628746, .layout-element-5dde577, .layout-element-e3ff868')
+  $('.layout-element-9635ea7, .layout-element-e3ff868')
     .attr('data-deferred-background', '');
 
   $('.large-video-playing video').each((_, element) => {

@@ -211,8 +211,45 @@ function paragraphReveals() {
   });
 }
 
+function homeBannerScroll() {
+  const banner = one('body[data-page="home"] .banner__jump');
+  if (!banner) return;
+
+  const badge = one('.scroll-down-circle-3', banner);
+  const button = one('.scroll-down-circle-4', banner);
+  gsap.to(badge, {
+    y: -300,
+    autoAlpha: 0,
+    ease: 'none',
+    scrollTrigger: { trigger: badge.parentElement, start: 'top 25%', end: '30% top', scrub: true },
+  });
+  gsap.to(button, {
+    x: -300,
+    autoAlpha: 0,
+    ease: 'none',
+    scrollTrigger: { trigger: button.parentElement, start: 'top 80%', end: '30% top', scrub: true },
+  });
+
+  gsap.matchMedia().add({
+    wide: '(min-width: 1023px)',
+    compact: '(max-width: 1022px)',
+  }, ({ conditions }) => {
+    gsap.set(button, { y: -100, opacity: 0 });
+    gsap.to(button, {
+      y: 0,
+      opacity: 1,
+      duration: 1.5,
+      ease: 'bounce.out',
+      scrollTrigger: conditions.wide
+        ? { trigger: button.parentElement, start: 'top center+=300' }
+        : { trigger: button, start: 'top center+=200' },
+    });
+  });
+}
+
 function scrollEffects() {
   if (!gsap || !ScrollTrigger || reduced.matches) return;
+  homeBannerScroll();
   lineReveals();
   headingReveals();
   paragraphReveals();

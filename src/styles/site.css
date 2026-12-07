@@ -29,6 +29,24 @@ html[data-site-js] #page [data-deferred-background] {
 #colophon .layout-element:is(.layout-element-9e017df, .layout-element-03fc695) {
   background-image: none !important;
 }
+
+body[data-page="home"] #content .line_shape_hide {
+  background-image: none !important;
+}
+
+body[data-page="home"] #content .layout-element-561c2c0 {
+  /* Horizontal rows from the 36px hero texture, with the vertical columns removed. */
+  background-image: linear-gradient(
+    to bottom,
+    transparent 15px,
+    rgb(27 27 27 / 7.45%) 15px 16px,
+    rgb(36 36 36 / 22.35%) 16px 17px,
+    transparent 17px 35px,
+    rgb(36 36 36 / 22.35%) 35px
+  ) !important;
+  background-size: 100% 36px;
+}
+
 .layout-element-4470935,
 .layout-element-1430d29 { --reveal-line-spacing: 13px; }
 .layout-element-6628746,
@@ -269,7 +287,7 @@ body:is([data-page="home"], [data-page="about-us"], [data-page="services"]) #col
   align-items: normal;
 }
 
-@media (min-width: 1025px) {
+@media (min-width: 1025px) and (prefers-reduced-motion: reduce) {
   body[data-page="home"] .rts-btn-mouse-move {
     left: -61px;
   }
