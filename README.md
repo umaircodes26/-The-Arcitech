@@ -1,6 +1,20 @@
 # The ArciTech
 
-Static HTML, CSS, and JavaScript recreation of the authorized reference site. The ten pages are generated from `src/pages/` and a shared header and footer in `src/partials/`. The output serves directly from a static host.
+Static HTML, CSS, and JavaScript recreation of the authorized reference site.
+
+## Project structure
+
+| Folder | Contents |
+| --- | --- |
+| `src/pages/` | HTML for the ten site pages |
+| `src/layouts/` | Base HTML document used by every route |
+| `src/components/` | Shared header, footer, and site controls |
+| `src/css/` | Site styles and reference stylesheets |
+| `src/js/` | Browser JavaScript modules and page bootstrap |
+| `src/data/` | Page metadata and asset manifests |
+| `public/assets/` | Images, videos, fonts, and icons, including cursors |
+| `scripts/` | Build, local preview, and verification scripts |
+| `dist/` | Generated static site and search index |
 
 ## Local development
 
@@ -24,4 +38,4 @@ Contact and newsletter delivery require a real endpoint. Set `ARCITECH_FORM_ENDP
 
 Run `npm test` while the preview is running. The Playwright check visits all ten pages at desktop, tablet, and mobile sizes. It also checks search, mobile navigation, slideshow controls, video, the lightbox, theme persistence, FAQ, and the form status. Set `ARCITECH_AUDIT_DIR` to the reference screenshot directory to generate comparative pixel bands in `artifacts/verification.json`. Full-page captures are written to the same directory.
 
-`src/assets.json` is the provenance list for imported reference media. `src/unavailable-assets.json` records image URLs that returned errors during migration. The one-time import script reads saved public reference captures. It is independent of normal builds and deployment.
+`src/data/assets.json` is the provenance list for imported reference media. `src/data/unavailable-assets.json` records image URLs that returned errors during migration. The one-time import script reads saved public reference captures. It is independent of normal builds and deployment.

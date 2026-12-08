@@ -19,6 +19,35 @@ html[data-site-js] #page [data-deferred-background] {
   color: #141414 !important;
 }
 
+.reactheme-breadcrumbs .breadcrumbs-single.rts-breadcrumb-area {
+  background-color: #141414;
+  background-image: url("/assets/images/18-3-cd86bdb049.png");
+}
+
+.single-service-card-box-1.service-card-branding {
+  background-image: url("/assets/images/img-3-2-ad5351ba39.png");
+}
+
+.single-service-card-box-1.service-card-seo {
+  background-image: url("/assets/images/img-4-2-85a0281b7f.png");
+}
+
+.single-service-card-box-1.service-card-apps {
+  background-image: url("/assets/images/img-2-2-db7c5a22a9.png");
+}
+
+.single-service-card-box-1.service-card-web-design {
+  background-image: url("/assets/images/img-1-2-70d8fc00a3.png");
+}
+
+#content .case-study-label {
+  color: #141414;
+}
+
+.layout-element.premium-wrapper-link-yes {
+  cursor: pointer;
+}
+
 .quote .split-line-mask {
   padding-bottom: var(--reveal-line-spacing, 0px);
 }
@@ -97,6 +126,18 @@ body[data-page="home"] #content .layout-element-561c2c0 {
 
 #loading-screen .bar {
   height: 50%;
+}
+
+html:not([data-site-js]) #loading-screen {
+  display: none;
+}
+
+#loading-screen {
+  background-color: #141414;
+}
+
+#loading-screen .loading-counter {
+  color: #fefeff;
 }
 
 #loading-screen .top-bar { transform-origin: top; }

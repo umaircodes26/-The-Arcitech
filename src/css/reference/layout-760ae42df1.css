@@ -17303,8 +17303,8 @@ rs-layer-wrap, rs-mask, rs-module-wrap, rs-module .rs-layer, rs-module img { use
 rs-module rs-mask-wrap .rs-layer, rs-module rs-mask-wrap :last-child, .wpb_text_column rs-module rs-mask-wrap .rs-layer, .wpb_text_column rs-module rs-mask-wrap :last-child { margin-bottom: 0px; }
 .rs-svg svg { width: 100%; height: 100%; position: relative; vertical-align: top; }
 rs-layer:not(.rs-wtbindex), .rs-layer:not(.rs-wtbindex), rs-alyer :not(.rs-wtbindex), .rs-layer :not(.rs-wtbindex) { outline: none !important; }
-rs-carousel-wrap { cursor: url("/assets/images/openhand-6df2c555fd.cur"), move; }
-rs-carousel-wrap.dragged { cursor: url("/assets/images/closedhand-3d2fb1ab2c.cur"), move; }
+rs-carousel-wrap { cursor: url("/assets/icons/cursors/openhand-6df2c555fd.cur"), move; }
+rs-carousel-wrap.dragged { cursor: url("/assets/icons/cursors/closedhand-3d2fb1ab2c.cur"), move; }
 rs-carousel-wrap.noswipe { cursor: default; }
 rs-carousel-wrap { position: absolute; overflow: hidden; width: 100%; height: 100%; top: 0px; left: 0px; }
 rs-carousel-space { clear: both; display: block; width: 100%; height: 0px; position: relative; }

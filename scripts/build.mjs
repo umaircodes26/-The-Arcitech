@@ -13,12 +13,13 @@ const write = async (file, contents) => {
 const escape = value => String(value).replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
-const pages = JSON.parse(await read('src/pages.json'));
+const pages = JSON.parse(await read('src/data/pages.json'));
 const cssSources = new Map();
 const cssBundles = new Map();
-const [header, footer, shared, accessories] = await Promise.all(
-  ['header', 'footer', 'shared', 'accessories'].map(name => read(`src/partials/${name}.html`)),
-);
+const [template, header, footer, shared, accessories] = await Promise.all([
+  read('src/layouts/base.html'),
+  ...['header', 'footer', 'shared', 'accessories'].map(name => read(`src/components/${name}.html`)),
+]);
 const endpoint = process.env.ARCITECH_FORM_ENDPOINT ?? '';
 const basePath = (process.env.ARCITECH_BASE_PATH ?? '').replace(/\/+$/, '');
 if (basePath && !/^(?:\/[a-z0-9._~-]+)+$/i.test(basePath)) {
@@ -39,7 +40,7 @@ function rebaseCss(css) {
 async function buildStyles(page) {
   const files = page.style;
   for (const file of files) {
-    if (!cssSources.has(file)) cssSources.set(file, read('src/styles/reference/' + file));
+    if (!cssSources.has(file)) cssSources.set(file, read('src/css/reference/' + file));
   }
   const separate = new Set();
   for (const file of files) {
@@ -97,38 +98,20 @@ function rebaseHtml($) {
 async function layout(page, content) {
   const styles = page.publishedStyles.map(file => `<link rel="stylesheet" href="/assets/css/${file}">`).join('\n');
   const title = page.name === 'home' ? page.title : `${page.title} – The ArciTech`;
-  const $ = load(`<!doctype html>
-<html lang="en-GB" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The ArciTech provides strategy, design, and development services.">
-<meta name="site-form-endpoint" content="${escape(endpoint)}">
-<link rel="preload" href="/assets/fonts/hankengrotesk-ievn2yzdlwugjpnzaiwfxs9tytpd59a-011984f81d.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/rt-icons-6feaa76287.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/png" href="/assets/images/arcitech-favicon-87.png" sizes="87x87">
-<link rel="apple-touch-icon" href="/assets/images/arcitech-favicon-300.png">
-<title>${escape(title)}</title>
-<script>document.documentElement.setAttribute('data-site-js','')</script>
-<noscript><style>#loading-screen{display:none}</style></noscript>
-${styles}
-<link rel="stylesheet" href="/assets/css/site.css">
-<script defer src="/assets/js/gsap.min.js"></script>
-<script defer src="/assets/js/ScrollTrigger.min.js"></script>
-<script defer src="/assets/js/SplitText.min.js"></script>
-${content.includes('swiper-wrapper') ? '<script defer src="/assets/js/swiper-bundle.min.js"></script>' : ''}
-<script type="module" src="/assets/js/site.js"></script>
-</head>
-<body class="${escape(page.bodyClass)}" data-page="${escape(page.name)}">
-${accessories}
-<div id="page" class="site">
-${shared}
-${header}
-${content}
-${footer}
-</div>
-</body>
-</html>\n`);
+  const slots = {
+    formEndpoint: escape(endpoint),
+    title: escape(title),
+    bodyClass: escape(page.bodyClass),
+    pageName: escape(page.name),
+    styles,
+    sliderScript: content.includes('swiper-wrapper') ? '<script defer src="/assets/js/swiper-bundle.min.js"></script>' : '',
+    accessories,
+    shared,
+    header,
+    content,
+    footer,
+  };
+  const $ = load(template.replace(/\{\{(\w+)\}\}/g, (_, slot) => slots[slot]));
   await prepareMedia($, page);
   rebaseHtml($);
   return $.html();
@@ -139,7 +122,7 @@ await mkdir(`${destination}/assets/css`, { recursive: true });
 await mkdir(`${destination}/assets/js`, { recursive: true });
 await Promise.all([
   cp('public', destination, { recursive: true }),
-  read('src/styles/site.css').then(css => writeFile(`${destination}/assets/css/site.css`, rebaseCss(css))),
+  read('src/css/site.css').then(css => writeFile(`${destination}/assets/css/site.css`, rebaseCss(css))),
   cp('src/js', `${destination}/assets/js`, { recursive: true }),
   cp('node_modules/gsap/dist/gsap.min.js', `${destination}/assets/js/gsap.min.js`),
   cp('node_modules/gsap/dist/ScrollTrigger.min.js', `${destination}/assets/js/ScrollTrigger.min.js`),
@@ -152,7 +135,7 @@ for (const page of pages) {
   const content = await read(`src/pages/${page.name}.html`);
   await write(`${destination}${page.path}index.html`, await layout(page, content));
 }
-await write(`${destination}/assets/search-index.json`, JSON.stringify(
+await write(`${destination}/assets/data/search-index.json`, JSON.stringify(
   pages.map(({ title, path, searchText }) => ({ title, path: sitePath(path), text: searchText })),
 ));
 await write(`${destination}/search/index.html`, await layout(

@@ -23,7 +23,15 @@ const write = async (file, data) => {
 
 for (const size of [87, 300]) {
   const source = `${origin}/wp-content/uploads/2024/12/The-ArciTech-07-${size}x${size}.png`;
-  assets.set(source, { source, local: `/assets/images/arcitech-favicon-${size}.png`, required: true });
+  assets.set(source, { source, local: `/assets/icons/arcitech-favicon-${size}.png`, required: true });
+}
+
+function assetFolder(extension) {
+  if (/^\.(?:woff2?|ttf|eot|otf)$/i.test(extension)) return 'fonts';
+  if (/^\.(?:mp4|webm)$/i.test(extension)) return 'videos';
+  if (/^\.cur$/i.test(extension)) return 'icons/cursors';
+  if (/^\.ico$/i.test(extension)) return 'icons';
+  return 'images';
 }
 
 function asset(input, base = origin, required = false) {
@@ -43,7 +51,7 @@ function asset(input, base = origin, required = false) {
   if (!assets.has(key)) {
     const stem = decodeURIComponent(url.pathname.split('/').pop()).slice(0, -extension.length)
       .toLowerCase().replace(/[^a-z0-9-]+/g, '-').slice(0, 100);
-    const folder = /woff2?$|ttf$/i.test(extension) ? 'fonts' : extension === '.mp4' ? 'video' : 'images';
+    const folder = assetFolder(extension);
     assets.set(key, { source: key, local: `/assets/${folder}/${stem}-${hash(key)}${extension}`, required });
   } else if (required) {
     assets.get(key).required = true;
@@ -168,10 +176,10 @@ shared.find('.search-input').attr('aria-label', 'Search');
 shared.find('.search-form button').attr('aria-label', 'Submit search');
 shared.find('#headerSwitchCheckbox').attr('aria-label', 'Dark mode');
 
-await write('src/partials/header.html', rename(shell.html(header)));
-await write('src/partials/footer.html', rename(shell.html(footer)));
-await write('src/partials/shared.html', rename(shared.toArray().map(element => shell.html(element)).join('\n')));
-await write('src/partials/accessories.html', rename(accessories.toArray().map(element => shell.html(element)).join('\n')));
+await write('src/components/header.html', rename(shell.html(header)));
+await write('src/components/footer.html', rename(shell.html(footer)));
+await write('src/components/shared.html', rename(shared.toArray().map(element => shell.html(element)).join('\n')));
+await write('src/components/accessories.html', rename(accessories.toArray().map(element => shell.html(element)).join('\n')));
 
 const usedLayoutIds = new Set();
 for (const route of routes) {
@@ -225,7 +233,7 @@ for (const route of routes) {
     if (!css.trim()) continue;
     const file = `layout-${hash(css)}.css`;
     if (!stylesheetFiles.has(file)) {
-      await write(`src/styles/reference/${file}`, css);
+      await write(`src/css/reference/${file}`, css);
       stylesheetFiles.add(file);
     }
     metadata.style.push(file);
@@ -260,8 +268,8 @@ await Promise.all(Array.from({ length: 8 }, async () => {
   }
 }));
 
-await write('src/pages.json', JSON.stringify([...pages.values()].map(page => page.metadata), null, 2));
-await write('src/assets.json', JSON.stringify([...assets.values()], null, 2));
-await write('src/unavailable-assets.json', JSON.stringify(failed, null, 2));
+await write('src/data/pages.json', JSON.stringify([...pages.values()].map(page => page.metadata), null, 2));
+await write('src/data/assets.json', JSON.stringify([...assets.values()], null, 2));
+await write('src/data/unavailable-assets.json', JSON.stringify(failed, null, 2));
 console.log(`Imported ${pages.size} pages, ${stylesheetFiles.size} stylesheets, and ${assets.size - failed.length}/${assets.size} assets.`);
-if (failed.length) console.log(`See src/unavailable-assets.json for ${failed.length} unavailable assets.`);
+if (failed.length) console.log(`See src/data/unavailable-assets.json for ${failed.length} unavailable assets.`);
