@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!public/
+!public/**
+!src/
+!src/**
+!scripts/
+!scripts/build.mjs
+!scripts/prepare-media.mjs
